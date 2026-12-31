@@ -28,7 +28,7 @@
     ['maxi', 'maxi', 'Cinq carrés de Kinder sur le chocolat', '#ffcf1f'],
     ['simpson', 'simpson', 'Glaçage rose et pluie de vermicelles', '#8fc6ee'],
     ['mordjene', 'mordjene', 'La pâte à tartiner, étalée à la spatule', '#f0956d'],
-    ['citron', 'citron', 'Fourré au lemon curd', '#f7a8b8'],
+    ['snickers', 'snickers', 'Cacahuètes entières et caramel beurre salé', '#f7a8b8'],
   ];
   const T = window.TARIFS, tous = CARTE, par = Object.fromEntries(tous.map(d => [d.k, d])), euro = v => v.toLocaleString('fr-FR', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 }) + '\u00a0€';
   // l'heure de Cluses, pas celle du visiteur
@@ -157,7 +157,7 @@
   function ouverture(now) {
     if (!vol || now - debut < 2100) return; if (it < 0) { it = now; $('[data-passer]').style.display = 'none'; const b = ens.getBoundingClientRect(); vol.rond = { x: b.left + b.width * .543 - dim.w / 2, y: b.top + b.height * .182 - dim.h / 2, r: b.width * .066 }; }
     const k = (now - it) / 1750, tan = Math.tan(14 * Math.PI / 180), H = dim.h / 2, q = Math.min(1, k), d0 = H / (tan * vol.rond.r), d = d0 * Math.pow(.17 / d0, doux(Math.min(1, k * .94 + .06)) * .35 + q * .65), g = Math.pow(1 - q, 1.4), px = d * tan / H;
-    const x = vol.rond.x * g, y = vol.rond.y * g; vol.visible = true; vol.position.set(x * px, -y * px, 9 - d); vol.scale.setScalar(Math.min(1, k / .1)); vol.rotation.set(-.75 * g, .5 * g, 4.2 * g);
+    const x = vol.rond.x * g, y = vol.rond.y * g; vol.visible = true; vol.children[0].position.set(.026, -.016, 0); vol.position.set(x * px, -y * px, 9 - d); vol.scale.setScalar(Math.min(1, k / .1)); vol.rotation.set(-.3 * g, .25 * g, 3.4 * g);
     const r = .5 / d / tan * H * Math.min(1, k / .1), m = `radial-gradient(circle at ${dim.w / 2 + x}px ${dim.h / 2 + y}px,#0000 ${r - 1}px,#000 ${r}px)`; entr.style.webkitMaskImage = entr.style.maskImage = m; ens.style.transform = `scale(${1 + q * q * 1.1})`;
     if (k >= 1) finIntro();
   }
@@ -168,22 +168,22 @@
     if (!tire) { vx *= Math.exp(-dt * 2.4); tour += vx * dt; const ret = Math.round(tour / (2 * Math.PI)) * 2 * Math.PI; if (Math.abs(vx) < 1.2) tour = lerp(tour, ret, 1 - Math.exp(-dt * 3)); }
     rx = lerp(rx, tx, .07); ry = lerp(ry, ty, .07);
     const { vw, vh } = dim, large = vw > vh, R = large ? vh * .33 : Math.min(vw * .43, vh * .195);
-    const place = (o, x, y, s, a, b, g) => { o.visible = Math.abs(x) < vw / 2 + s * 1.6 && Math.abs(y) < vh / 2 + s * 1.6; o.position.set(x, y, s < R * .7 ? -1.2 : 0); o.scale.setScalar(s); o.rotation.set(a, b, g); o.om.visible = o.visible; o.om.position.set(x + s * .1, y - s * .34, -s * .9); o.om.scale.setScalar(s); };
-    // accueil : le Bueno et sa barre, le Citron, le Simpson
+    const place = (o, x, y, s, a, b, g) => { o.visible = Math.abs(x) < vw / 2 + s * 1.6 && Math.abs(y) < vh / 2 + s * 1.6; o.position.set(x, y, s < R * .7 ? -1.2 : 0); o.scale.setScalar(s); o.rotation.set(a, b, g); o.om.visible = o.visible; o.om.rotation.z = g; o.om.position.set(x + s * .1, y - s * .26, -s * .9); o.om.scale.setScalar(s); };
+    // accueil : le Bueno et sa barre, le Dubaï, le Framboise
     const H = large ? [[.23, .02, 1.12, .2], [.40, .34, .6, -.5], [.03, -.35, .52, .6]] : [[.07, -.058, .9, .2], [-.4, -.2, .36, -.5], [.45, .1, .4, .6]];
     H.forEach(([x, y, s, g], j) => { const o = D.h[j], f = pos, w = Math.sin(t * .9 + j * 2) * .05; if (!o) return;
-      place(o, vw * x + f * vw * (.5 + j * .35) * (j === 1 && !large ? -1 : 1), vh * (y + w * .25) + f * vh * (.9 + j * .3) + (1 - e) * vh * (1 + j * .3), R * s, (j ? -.6 : -.92) + rx * .8 + w * 2 + f * 1.4, .34 * (j % 2 ? -1 : 1) + ry + w + (j ? 0 : tour), g + f * 2.6 + (1 - e) * 3); if (intro && !entree) o.visible = o.om.visible = false; });
+      place(o, vw * x + f * vw * (.5 + j * .35) * (j === 1 && !large ? -1 : 1), vh * (y + w * .25) + f * vh * (.9 + j * .3) + (1 - e) * vh * (1 + j * .3), R * s, rx * .8 + w * 1.5, .1 * (j % 2 ? -1 : 1) + ry * .8 + w, g * .45 - (j ? 0 : tour) - f * 2.6 + (1 - e) * 2.2); if (intro && !entree) o.visible = o.om.visible = false; });
     D.n.forEach((o, j) => { if (!o) return; const d = pos - (j + 1), s = Math.sign(d) * Math.pow(Math.abs(d), 1.25);
-      place(o, large ? vw * .235 - s * vw * .95 : -s * vw * 1.25, vh * (large ? 0 : .015) + Math.abs(s) * vh * .12 * (d > 0 ? 1 : -1), R * 1.06, -.5 + rx + Math.sin(t * .8) * .05, .28 * Math.sin(t * .55) + ry + s * .9 + (Math.abs(d) < .5 ? tour : 0), s * 3.1); });
+      place(o, large ? vw * .235 - s * vw * .95 : -s * vw * 1.25, vh * (large ? 0 : .015) + Math.abs(s) * vh * .12 * (d > 0 ? 1 : -1), R * 1.06, rx + Math.sin(t * .8) * .07, .16 * Math.sin(t * .55) + ry + clamp(s * .5 + .3, 0, .6) - .3, s * 3.1 - (Math.abs(d) < .5 ? tour : 0)); });
     st.r.render(st.s, st.cam);
   }
   (async () => {
     requestAnimationFrame(image);
     try { st = await window.Donut3D.scene($('[data-canvas]')); } catch { document.documentElement.classList.add('no3d'); finIntro(); return; }
     const o = () => { dim = st.taille(allege); }; o(); addEventListener('resize', o); D = { h: [], n: [] };
-    const met = (l, i, k) => window.Donut3D.donut(k).then(g => { g.om = st.ombre(); st.s.add(g, g.om); g.position.z = 40; g.updateMatrixWorld(); st.r.render(st.s, st.cam); /* envoyé à la carte graphique avant d'être vu */ g.visible = g.om.visible = false; l[i] = g; });
-    const v = intro && window.Donut3D.donut('framboise').then(g => { if (!intro) return; g.visible = false; st.s.add(g); st.r.compile(st.s, st.cam); vol = g; });
-    await Promise.all(['bueno', 'citron', 'simpson'].map((k, i) => met(D.h, i, k))); entree = 0; await v; st.r.compile(st.s, st.cam);
+    const met = (l, i, k) => window.Donut3D.donut(k).then(g => { st.s.add(g, g.om); g.position.z = 40; g.updateMatrixWorld(); st.r.render(st.s, st.cam); /* envoyé à la carte graphique avant d'être vu */ g.visible = g.om.visible = false; l[i] = g; });
+    const v = intro && window.Donut3D.donut('maxi').then(g => { if (!intro) return; g.visible = false; st.s.add(g); st.r.compile(st.s, st.cam); vol = g; });
+    await Promise.all(['bueno', 'dubai', 'framboise'].map((k, i) => met(D.h, i, k))); entree = 0; await v; st.r.compile(st.s, st.cam);
     for (const [i, n] of STARS.entries()) await met(D.n, i, n[0]);
     // le doigt fait tourner, la souris penche
     scn.addEventListener('pointerdown', e => { if (e.target.closest('button,a')) return; tire = { x: e.clientX, t: performance.now() }; });
