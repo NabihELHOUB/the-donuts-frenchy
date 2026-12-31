@@ -80,7 +80,7 @@
   $('[data-formats]').innerHTML = [4, 6, 12].map(n => `<button type="button" data-n="${n}">Box de ${n}<small>${euro(T.box[n])}</small></button>`).join('');
   $('[data-etal]').innerHTML = tous.map(d => `<button type="button" data-k="${d.k}"><img src="${pic(d.i)}" alt="" width="80" height="80" loading="lazy">${esc(d.n)}</button>`).join('');
   const clic = (s, f) => $(s).addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.disabled) f(b); });
-  clic('[data-grille]', b => { b.classList.remove('saute'); void b.offsetWidth; b.classList.add('saute'); ajoute(b.dataset.k); });
+  clic('[data-grille]', b => { b.classList.remove('saute'); void b.offsetWidth; b.classList.add('saute'); dispatchEvent(new CustomEvent('donut-pris', { detail: b })); ajoute(b.dataset.k); });
   clic('[data-etal]', b => { if (box.d.length < box.n) { box.d.push(b.dataset.k); peindre(true); } });
   clic('[data-boite]', b => { box.d.splice(+b.dataset.i, 1); peindre(); });
   clic('[data-formats]', b => { box.n = +b.dataset.n; box.d.length = Math.min(box.d.length, box.n); peindre(); });
@@ -140,31 +140,36 @@
   $('[data-etapes]').onclick = e => { const b = e.target.closest('button'); if (b) ajoute(b.dataset.k); };
   $('[data-rail]').innerHTML = '<i></i>'.repeat(N + 1);
   const etapes = $$('[data-etape]'), mots = $$('[data-mots] span'), points = $$('[data-rail] i');
-  const FONDS = ['#f7a8b8', ...STARS.map(n => n[3])].map(h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)));
+  Mondes.monte($('[data-mondes]'), $('[data-devant]'));
+  /* les vrais donuts posés sur les étagères du stand, à l'ouverture et tout en bas */
+  $$('[data-rayons]').forEach(z => z.innerHTML = [[42.6, 11.5, ['citron', 'maxi', 'simpson', 'mordjene']], [55.9, 13, ['nutella', 'framboise', 'country', 'marseillais']], [70.6, 16, ['simpson', 'snickers', 'citron', 'framboise']]].map(([y, w, l], j) => l.map((k, i) => `<img src="${pic(par[k].i)}" alt="" style="left:${15 + (i + .5) * 17.5}%;top:${y}%;width:${w}%;--i:${j * 4 + i}">`).join('')).join(''));
   let lent = .016, allege = 0, D = null, st = null, dim = null, pos = 0, rx = 0, ry = 0, vx = 0, tx = 0, ty = 0, tire = null, tour = 0, entree = 0, t0 = 0;
   const cible = () => clamp((scrollY - voyage.offsetTop) / (voyage.offsetHeight - innerHeight)) * N;
-  function decor(p) {
-    const i = Math.min(N - 1, Math.floor(p)), k = doux(clamp((p - i - .45) / .1)), a = FONDS[i], b = FONDS[i + 1];
-    scn.style.background = `rgb(${a.map((v, j) => Math.round(lerp(v, b[j], k)))})`;
+  function decor(p, t) {
+    Mondes.decor(p, t);
     etapes.forEach((e, j) => { const o = clamp(1.6 - Math.abs(p - j) * 4.4); e.style.opacity = o; e.style.visibility = o ? 'visible' : 'hidden'; });
     mots.forEach((m, j) => { const d = p - (j + 1); m.style.opacity = clamp(1.7 - Math.abs(d) * 3); m.style.transform = `translate3d(${-d * 60}%,0,0)`; });
     points.forEach((x, j) => x.classList.toggle('ici', Math.round(p) === j));
   }
-  /* ouverture : t = temps depuis que le donut sort de l'enseigne */
-  const racine = document.documentElement, entr = $('[data-entree]'), ens = entr.querySelector('.enseigne'); let intro = racine.classList.contains('ouvre'), it = -1, vol = null; const debut = performance.now();
-  const finIntro = () => { if (!intro) return; intro = false; if (it < 0) entree = 0; try { sessionStorage.vu = 1; } catch {} racine.classList.replace('ouvre', 'arrive'); entr.remove(); $('[data-passer]').remove(); if (vol) { st.s.remove(vol); vol = null; } };
-  $('[data-passer]').onclick = finIntro; if (intro) setTimeout(() => { if (it < 0) finIntro(); }, 9000);
+  /* ouverture : le stand s'allume, le rideau monte, les donuts arrivent, on entre */
+  const racine = document.documentElement, entr = $('[data-entree]'), etal = entr.querySelector('.stand'), face = etal.querySelector('.face'), rideau = etal.querySelector('.volet'), halo = etal.querySelector('.halo');
+  let intro = racine.classList.contains('ouvre'), it = -1; const debut = performance.now(), DUREE = 3700;
+  const finIntro = () => { if (!intro) return; intro = false; if (it < 0) entree = 0; try { sessionStorage.vu = 1; } catch {} racine.classList.replace('ouvre', 'arrive'); entr.remove(); $('[data-passer]').remove(); };
+  if (!intro) { entr.remove(); $('[data-passer]').remove(); } else { $('[data-passer]').onclick = finIntro; setTimeout(() => { if (it < 0) finIntro(); }, 9000);
+    Promise.all([...entr.querySelectorAll('img')].map(i => i.decode?.().catch(() => {}))).then(() => { if (!intro) return; it = performance.now(); racine.classList.add('leve'); }); }
+  const palier = (k, a, b) => doux(clamp((k - a) / (b - a)));
   function ouverture(now) {
-    if (!vol || now - debut < 2100) return; if (it < 0) { it = now; $('[data-passer]').style.display = 'none'; const b = ens.getBoundingClientRect(); vol.rond = { x: b.left + b.width * .543 - dim.w / 2, y: b.top + b.height * .182 - dim.h / 2, r: b.width * .066 }; }
-    const k = (now - it) / 1750, tan = Math.tan(14 * Math.PI / 180), H = dim.h / 2, q = Math.min(1, k), d0 = H / (tan * vol.rond.r), d = d0 * Math.pow(.17 / d0, doux(Math.min(1, k * .94 + .06)) * .35 + q * .65), g = Math.pow(1 - q, 1.4), px = d * tan / H;
-    const x = vol.rond.x * g, y = vol.rond.y * g; vol.visible = true; vol.children[0].position.set(.026, -.016, 0); vol.position.set(x * px, -y * px, 9 - d); vol.scale.setScalar(Math.min(1, k / .1)); vol.rotation.set(-.3 * g, .25 * g, 3.4 * g);
-    const r = .5 / d / tan * H * Math.min(1, k / .1), m = `radial-gradient(circle at ${dim.w / 2 + x}px ${dim.h / 2 + y}px,#0000 ${r - 1}px,#000 ${r}px)`; entr.style.webkitMaskImage = entr.style.maskImage = m; ens.style.transform = `scale(${1 + q * q * 1.1})`;
-    if (k >= 1) finIntro();
+    if (it < 0) return; const t = (now - it) / 1000;
+    // l'enseigne : deux ratés puis la lumière
+    halo.style.opacity = t < .55 ? 0 : t < .62 ? .9 : t < .72 ? .1 : t < .8 ? .8 : t < .9 ? .25 : 1;
+    const l = palier(t, .95, 1.95); rideau.style.transform = `translate3d(0,${-l * 101 + (l > 0 && l < 1 ? Math.sin(t * 60) * .25 : 0)}%,0)`;
+    const g = clamp((t - 2.45) / 1.2), z = 1 + Math.pow(g, 2.6) * 5.2; etal.style.transform = `translate3d(0,${(1 - palier(t, 0, .5)) * 7}%,0) scale(${z})`; face.style.transform = `scale(${1 + Math.pow(g, 1.7) * .9})`; entr.style.opacity = clamp((1 - g) / .22);
+    if (now - it >= DUREE) finIntro();
   }
   function image(now) {
     requestAnimationFrame(image); const r = voyage.getBoundingClientRect(); if (r.bottom < 0 || document.hidden) return;
-    const dt = Math.min(.05, (now - t0) / 1000 || .016); t0 = now; if (D && D.n[N - 1] && !intro) { lent = lent * .96 + dt * .04; if (lent > .024 && allege < 2) { allege++; lent = .016; dim = st.taille(allege); } } const c = cible(); pos = calme ? c : lerp(pos, c, 1 - Math.exp(-dt * 9)); decor(pos);
-    if (!D) return; if (intro) ouverture(now); entree = intro && (it < 0 || now - it < 1180) ? 0 : Math.min(1, entree + dt / 1.1); const e = calme ? 1 : 1 - Math.pow(1 - entree, 4), t = calme ? 0 : now / 1000;
+    const dt = Math.min(.05, (now - t0) / 1000 || .016); t0 = now; if (D && D.n[N - 1] && !intro) { lent = lent * .96 + dt * .04; if (lent > .024 && allege < 2) { allege++; lent = .016; dim = st.taille(allege); } } const c = cible(); pos = calme ? c : lerp(pos, c, 1 - Math.exp(-dt * 9)); decor(pos, calme ? 3 : now / 1000);
+    if (intro) ouverture(now); if (!D) return; entree = intro && (it < 0 || now - it < 3150) ? 0 : Math.min(1, entree + dt / 1.1); const e = calme ? 1 : 1 - Math.pow(1 - entree, 4), t = calme ? 0 : now / 1000;
     if (!tire) { vx *= Math.exp(-dt * 2.4); tour += vx * dt; const ret = Math.round(tour / (2 * Math.PI)) * 2 * Math.PI; if (Math.abs(vx) < 1.2) tour = lerp(tour, ret, 1 - Math.exp(-dt * 3)); }
     rx = lerp(rx, tx, .07); ry = lerp(ry, ty, .07);
     const { vw, vh } = dim, large = vw > vh, R = large ? vh * .33 : Math.min(vw * .43, vh * .195);
@@ -179,11 +184,10 @@
   }
   (async () => {
     requestAnimationFrame(image);
-    try { st = await window.Donut3D.scene($('[data-canvas]')); } catch { document.documentElement.classList.add('no3d'); finIntro(); return; }
+    try { st = await window.Donut3D.scene($('[data-canvas]')); } catch { document.documentElement.classList.add('no3d'); return; }
     const o = () => { dim = st.taille(allege); }; o(); addEventListener('resize', o); D = { h: [], n: [] };
     const met = (l, i, k) => window.Donut3D.donut(k).then(g => { st.s.add(g, g.om); g.position.z = 40; g.updateMatrixWorld(); st.r.render(st.s, st.cam); /* envoyé à la carte graphique avant d'être vu */ g.visible = g.om.visible = false; l[i] = g; });
-    const v = intro && window.Donut3D.donut('maxi').then(g => { if (!intro) return; g.visible = false; st.s.add(g); st.r.compile(st.s, st.cam); vol = g; });
-    await Promise.all(['bueno', 'dubai', 'framboise'].map((k, i) => met(D.h, i, k))); entree = 0; await v; st.r.compile(st.s, st.cam);
+    await Promise.all(['bueno', 'dubai', 'framboise'].map((k, i) => met(D.h, i, k))); entree = 0; st.r.compile(st.s, st.cam);
     for (const [i, n] of STARS.entries()) await met(D.n, i, n[0]);
     // le doigt fait tourner, la souris penche
     scn.addEventListener('pointerdown', e => { if (e.target.closest('button,a')) return; tire = { x: e.clientX, t: performance.now() }; });
@@ -191,11 +195,8 @@
     for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => tire = null);
   })();
 
-  /* photos qui s'approchent au défilement */
-  const zoom = [[$('[data-zoom]'), .22], [$('[data-mur]'), .3]].map(([b, f]) => [b, b.querySelector('img'), f]);
-  const bouge = () => { if (calme) return; for (const [b, im, f] of zoom) { const r = b.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) im.style.transform = `scale(${1 + clamp((innerHeight - r.top) / (innerHeight + r.height)) * f})`; } };
-  addEventListener('scroll', bouge, { passive: true }); bouge();
   /* l'en-tête s'efface quand on descend */
   let avant = 0; addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - avant) < 8) return; $('.haut').classList.toggle('cache', y > avant && y > voyage.offsetHeight); avant = y; }, { passive: true });
   peindre(); batir();
+  window.Site = { pic, par, calme };
 }
