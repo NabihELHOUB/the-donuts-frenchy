@@ -1,61 +1,78 @@
-/* Les vraies photos de la boutique, remises en volume.
-   Pour chaque donut : la photo de dessus, son contour mesuré (PROFILS) et le relief des décors (-h). */
+/* Les donuts de la boutique, modélisés d'après ses photos (outils/mac/modeles3d.py) :
+   pâte, glaçage en couche et garnitures sont de vraies pièces, éclairées par une vraie pièce avec sa fenêtre. */
 (() => {
-  const T = window.THREE, pic = p => window.IMG?.[p] || p;
-  const VS = `attribute float side; varying float vS; varying vec2 vUv; varying vec3 vN; varying vec3 vP; varying vec3 vO;
-  void main(){ vS=side; vUv=uv; vO=position; vN=normalize(normalMatrix*normal); vec4 p=modelViewMatrix*vec4(position,1.); vP=p.xyz; gl_Position=projectionMatrix*p; }`;
-  const FS = `precision highp float; uniform sampler2D map; uniform float glow; varying float vS; varying vec2 vUv; varying vec3 vN; varying vec3 vP; varying vec3 vO;
-  float h(vec3 p){ return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453); }
-  float n(vec3 p){ vec3 i=floor(p),f=fract(p); f=f*f*(3.-2.*f);
-    return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z); }
-  void main(){
-    vec3 N=normalize(vN), V=normalize(-vP), L=normalize(vec3(-.45,.75,.8));
-    float g=n(vO*7.)*.6+n(vO*22.)*.4;
-    vec3 dore=mix(vec3(.80,.47,.15),vec3(.90,.61,.26),g), mie=mix(vec3(.96,.83,.56),vec3(.99,.90,.70),g);
-    float bande=smoothstep(.16,.34,vS+g*.07)*(1.-smoothstep(.46,.66,vS+g*.07));
-    vec3 pate=mix(dore,mie,bande*.85);
-    vec3 c=mix(texture2D(map,vUv).rgb,pate,smoothstep(.02,.16,vS));
-    float d=dot(N,L);
-    c*=mix(.72+.36*max(d,0.)+.02,.5+.62*max(d*.7+.3,0.),smoothstep(0.,.2,vS));
-    vec3 H=normalize(L+V); float s=pow(max(dot(N,H),0.),70.)*.32+pow(max(dot(N,H),0.),12.)*.07;
-    c+=s*(1.-smoothstep(0.,.12,vS))*glow;
-    gl_FragColor=vec4(c,1.);
-  }`;
-  const load = s => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = pic(s); });
-
-  async function donut(nom) {
-    const p = window.PROFILS[nom], [im, hi] = await Promise.all([load(`img/${nom}.webp`), load(`img/${nom}-h.webp`)]);
-    const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(hi, 0, 0, 256, 256);
-    const H = x.getImageData(0, 0, 256, 256).data, relief = (u, v) => H[(Math.min(255, Math.max(0, v * 256 | 0)) * 256 + Math.min(255, Math.max(0, u * 256 | 0))) * 4] / 255;
-    const A = 192, B = 84, K = p.ro.length, m = p.ro.reduce((a, b) => a + b) / K, at = (t, a) => { const f = a / A * K, i = Math.floor(f) % K, k = f % 1; return t[i] * (1 - k) + t[(i + 1) % K] * k; };
-    const pos = [], uv = [], side = [], idx = [], hz = .37;
-    for (let a = 0; a < A; a++) {
-      const th = a / A * 2 * Math.PI, ro = at(p.ro, a), ri = at(p.ri, a), mid = (ro + ri) / 2, half = (ro - ri) / 2;
-      for (let b = 0; b < B; b++) {
-        // plus de points au-dessus, là où sont les décors
-        const q = b / B, f = q < .72 ? q / .72 * Math.PI : Math.PI + (q - .72) / .28 * Math.PI, cs = Math.cos(f), sn = Math.sin(f);
-        const r = mid + half * cs, bas = Math.max(0, -sn), rr = bas ? mid + half * Math.sign(cs) * .965 : mid + half * cs * .985;
-        const u = p.cx + rr * Math.cos(th), v = p.cy + rr * Math.sin(th) / p.ar;
-        const up = sn > 0 ? relief(u, v) * .1 * Math.min(1, sn * 2.2) : 0, k = 1 - bas * bas * .1;
-        pos.push(r * k / m * Math.cos(th), -r * k / m * Math.sin(th), Math.sign(sn) * Math.pow(Math.abs(sn), .86) * hz * (sn < 0 ? 1.15 : 1) + up);
-        uv.push(u, 1 - v); side.push(bas);
-        const a1 = (a + 1) % A, b1 = (b + 1) % B; idx.push(a * B + b, a * B + b1, a1 * B + b, a1 * B + b, a * B + b1, a1 * B + b1);
-      }
-    }
-    const g = new T.BufferGeometry(); g.setIndex(idx); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setAttribute('side', new T.Float32BufferAttribute(side, 1)); g.computeVertexNormals();
-    const t = new T.Texture(im); t.needsUpdate = true; t.anisotropy = 8; t.minFilter = T.LinearMipmapLinearFilter;
-    const mesh = new T.Mesh(g, new T.ShaderMaterial({ vertexShader: VS, fragmentShader: FS, uniforms: { map: { value: t }, glow: { value: 1 } }, side: T.DoubleSide }));
-    const o = new T.Group(); o.add(mesh); o.corps = mesh; return o;
+  const T = window.THREE, lien = p => window.IMG?.[p] || p;
+  const image = s => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = lien(s); });
+  const BRUIT = `varying vec3 vO;
+  float h1(vec3 p){ p=fract(p*.3183099+.1); p*=17.; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
+  float n1(vec3 p){ vec3 i=floor(p),f=fract(p); f=f*f*(3.-2.*f);
+    return mix(mix(mix(h1(i),h1(i+vec3(1,0,0)),f.x),mix(h1(i+vec3(0,1,0)),h1(i+vec3(1,1,0)),f.x),f.y),mix(mix(h1(i+vec3(0,0,1)),h1(i+vec3(1,0,1)),f.x),mix(h1(i+vec3(0,1,1)),h1(i+vec3(1,1,1)),f.x),f.y),f.z); }
+  `;
+  // grain de chaque matière : petits plis de la pâte, ondulation du glaçage
+  const RELIEF = {
+    pate: 'float rel(vec3 p){ float a=n1(p*vec3(13.,13.,21.)),b=n1(p*vec3(34.,34.,52.)),c=n1(p*88.); return a*.0045+b*.0012; }',
+    glace: 'float rel(vec3 p){ return n1(p*5.5)*.010+n1(p*17.)*.0011; }',
+    kinder: 'float rel(vec3 p){ return n1(p*30.)*.0004; }',
+    carre: 'float rel(vec3 p){ return n1(p*9.)*.004+n1(p*30.)*.0006; }',
+    sucre: 'float rel(vec3 p){ return n1(p*60.)*.0008; }',
+  };
+  const REGLAGES = { pate: { roughness: .6, envMapIntensity: .85 }, glace: { roughness: .17, envMapIntensity: .85, clearcoat: .55, clearcoatRoughness: .06 }, carre: { roughness: .36, envMapIntensity: .8 }, kinder: { roughness: .4, envMapIntensity: .8 }, sucre: { roughness: .34, envMapIntensity: .85 } };
+  const PROPRE = { mordjene: { roughness: .36, clearcoat: .12, clearcoatRoughness: .3 }, maxi: { roughness: .2 }, bueno: { roughness: .2 } };
+  function matiere(nom, m, tex) {
+    const k = new T.MeshPhysicalMaterial({ ...REGLAGES[m], ...(m === 'glace' ? PROPRE[nom] : 0), map: tex || null, vertexColors: !tex || m === 'kinder' });
+    k.onBeforeCompile = s => {
+      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vO;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvO=position;');
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + BRUIT + RELIEF[m])
+        .replace('#include <map_fragment>', '#include <map_fragment>\n' + (m === 'kinder' ? 'diffuseColor.rgb*=2.17;' : m === 'pate' ? 'float tac=n1(vO*vec3(7.,7.,11.))*.6+n1(vO*vec3(24.,24.,38.))*.4; diffuseColor.rgb*=mix(vec3(.90,.84,.72),vec3(1.06,1.07,1.07),smoothstep(.2,.75,tac));' : ''))
+        .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+          { float e=.004,r0=rel(vO); vec3 g=vec3(rel(vO+vec3(e,0,0))-r0,rel(vO+vec3(0,e,0))-r0,rel(vO+vec3(0,0,e))-r0)/e; vec3 gv=normalMatrix*g; normal=normalize(normal-(gv-normal*dot(gv,normal))); }`)
+        // la lumière passe un peu dans la pâte et le glaçage : ombres chaudes, jamais grises
+        .replace('#include <output_fragment>', `{ float ty=dot(outgoingLight,vec3(.3,.6,.1)); vec3 ch=diffuseColor.rgb/max(.05,dot(diffuseColor.rgb,vec3(.3,.6,.1))); outgoingLight+=ch*diffuseColor.rgb*${m === 'pate' ? '.10' : m === 'glace' ? '.05' : '.03'}*(1.-smoothstep(0.,.5,ty)); }
+          #include <output_fragment>`)
+        // les hautes lumières s'arrondissent au lieu de brûler, comme sur une photo
+        .replace('#include <tonemapping_fragment>', 'gl_FragColor.rgb=mix(gl_FragColor.rgb,.7+.3*(1.-exp(-(gl_FragColor.rgb-.7)/.3)),step(.7,gl_FragColor.rgb));');
+      s.vertexShader = s.vertexShader.replace('varying vec3 vO;', 'varying vec3 vO; uniform mat3 nMat;').replace('uniform mat3 nMat;', '');
+      s.fragmentShader = s.fragmentShader.replace('varying vec3 vO;', 'varying vec3 vO; uniform mat3 normalMatrix;');
+      s.uniforms.normalMatrix = { value: k.userData.nm };
+    };
+    k.userData.nm = new T.Matrix3(); k.customProgramCacheKey = () => m; return k;
   }
-
-  function scene(canvas) {
+  const pieces = {}, donut = async nom => { const o = new T.Group(); for (const [g, m, tex] of await (pieces[nom] ||= charge(nom))) { const e = new T.Mesh(g, matiere(nom, m, tex)); e.castShadow = e.receiveShadow = true; e.frustumCulled = false; e.onBeforeRender = function () { this.material.userData.nm.copy(this.normalMatrix); }; o.add(e); } return o; };
+  async function charge(nom) {
+    const l = [], [b, im] = await Promise.all([fetch(lien(`m3/${nom}.bin`)).then(r => r.arrayBuffer()), image(`m3/${nom}.webp`)]), kin = nom === 'maxi' ? await image('m3/kinder.webp') : null;
+    const n = new DataView(b).getUint32(0, true), tete = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))) , plein = x => x + (4 - x % 4) % 4;
+    const texture = i => { const t = new T.Texture(i); t.encoding = T.sRGBEncoding; t.anisotropy = 8; t.wrapS = T.RepeatWrapping; t.needsUpdate = true; return t; }, tex = texture(im), texK = kin && texture(kin);
+    for (const d of tete) {
+      let k = 4 + n + d.o; const g = new T.BufferGeometry(), lire = (A, c) => { const a = new A(b, k, c); k += plein(a.byteLength); return a; };
+      const p = lire(Int16Array, d.v * 3), pos = new Float32Array(p.length); for (let i = 0; i < p.length; i++) pos[i] = p[i] / 32767 * 2;
+      g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('normal', new T.BufferAttribute(lire(Int8Array, d.v * 3), 3, true)); if (d.uv) g.setAttribute('uv', new T.BufferAttribute(lire(Uint16Array, d.v * 2), 2, true));
+      if (d.c) { const c = lire(Uint8Array, d.v * 3), f = new Float32Array(c.length); for (let i = 0; i < c.length; i++) f[i] = Math.pow(c[i] / 255, 2.2); g.setAttribute('color', new T.BufferAttribute(f, 3)); }
+      const x = []; let q = 0; for (const [a, l, fois] of d.g) for (let f = 0; f < fois; f++, q += a * l) for (let i = 0; i < a - 1; i++) for (let j = 0; j < l - 1; j++) { const u = q + i * l + j, w = u + l; x.push(u, w, w + 1, u, w + 1, u + 1); }
+      g.setIndex(new T.BufferAttribute(d.v > 65535 ? new Uint32Array(x) : new Uint16Array(x), 1));
+l.push([g, d.mat, d.mat === 'kinder' ? texK : d.c ? null : tex]);
+    }
+    return l;
+  }
+  /* la pièce : image en échelle logarithmique, pour garder la fenêtre bien plus lumineuse que les murs */
+  async function lumiere(r) {
+    const im = await image('m3/lumiere.webp'), c = document.createElement('canvas'), w = c.width = im.width, h = c.height = im.height, x = c.getContext('2d'); x.drawImage(im, 0, 0);
+    const d = x.getImageData(0, 0, w, h).data, f = new Uint16Array(w * h * 4), L = Array.from({ length: 256 }, (_, i) => T.DataUtils.toHalfFloat(Math.max(0, 2 ** (i / 255 * 12 - 6) - 2 ** -6))), un = T.DataUtils.toHalfFloat(1);
+    for (let y = 0; y < h; y++) for (let i = 0; i < w; i++) { const a = (y * w + i) * 4, z = ((h - 1 - y) * w + i) * 4; f[z] = L[d[a]]; f[z + 1] = L[d[a + 1]]; f[z + 2] = L[d[a + 2]]; f[z + 3] = un; }
+    const t = new T.DataTexture(f, w, h, T.RGBAFormat, T.HalfFloatType); t.mapping = T.EquirectangularReflectionMapping; t.minFilter = t.magFilter = T.LinearFilter; t.needsUpdate = true;
+    const p = new T.PMREMGenerator(r), e = p.fromEquirectangular(t).texture; t.dispose(); p.dispose(); return e;
+  }
+  async function scene(canvas) {
     const r = new T.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
-    r.outputEncoding = T.LinearEncoding; const s = new T.Scene(), cam = new T.PerspectiveCamera(28, 1, .1, 60); cam.position.z = 9;
-    // ombre douce
-    const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 12, 64, 64, 64); g.addColorStop(0, 'rgba(40,12,8,.42)'); g.addColorStop(.6, 'rgba(40,12,8,.16)'); g.addColorStop(1, 'rgba(40,12,8,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128);
+    r.outputEncoding = T.sRGBEncoding; r.toneMapping = T.NoToneMapping; r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap;
+    const s = new T.Scene(), cam = new T.PerspectiveCamera(28, 1, .1, 60); cam.position.z = 9; s.environment = await lumiere(r);
+    const jour = new T.DirectionalLight('#fff1de', .95); jour.position.set(-3.4, 4.6, 5.2); jour.castShadow = true; jour.shadow.mapSize.set(2048, 2048); jour.shadow.bias = -.0006; jour.shadow.normalBias = .012; jour.shadow.radius = 5;
+    Object.assign(jour.shadow.camera, { near: .5, far: 18 }); s.add(jour, jour.target);
+    // ombre douce posée sur le fond de couleur
+    const c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d'), g = x.createRadialGradient(256, 256, 0, 256, 256, 256); for (let i = 0; i <= 24; i++) { const u = i / 24; g.addColorStop(u, `rgba(40,12,8,${(.5 * (1 - u * u) ** 2).toFixed(4)})`); } x.fillStyle = g; x.fillRect(0, 0, 512, 512);
     const ombreT = new T.CanvasTexture(c), ombre = () => { const m = new T.Mesh(new T.PlaneGeometry(3.1, 3.1), new T.MeshBasicMaterial({ map: ombreT, transparent: true, depthWrite: false })); m.renderOrder = -1; return m; };
-    const taille = () => { const w = canvas.clientWidth, h = canvas.clientHeight; r.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); const vh = 2 * Math.tan(14 * Math.PI / 180) * 9; return { w, h, vh, vw: vh * w / h }; };
-    return { r, s, cam, ombre, taille };
+    const taille = (allege = 0) => { if (allege > 1) jour.castShadow = false; const w = canvas.clientWidth, h = canvas.clientHeight; r.setPixelRatio(Math.min(devicePixelRatio || 1, [2, 1.4, 1.1][allege])); r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); const vh = 2 * Math.tan(14 * Math.PI / 180) * 9, vw = vh * w / h;
+      const k = jour.shadow.camera, m = Math.max(Math.min(vw, 9), vh) / 2 + .3; k.left = k.bottom = -m; k.right = k.top = m; k.updateProjectionMatrix(); return { w, h, vh, vw }; };
+    return { r, s, cam, ombre, taille, jour };
   }
   window.Donut3D = { donut, scene };
 })();

@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#f7a8b8">
 <title>The Donut’s Frenchy, donuts frais à Cluses</title>
 <meta name="description" content="Donuts frais du jour à Cluses, Haute-Savoie : 3 € pièce, box de 4, 6 ou 12, murets pour vos fêtes. 175 rue Achille Benoît.">
+<script>try{if(!location.hash&&!sessionStorage.vu&&!matchMedia("(prefers-reduced-motion:reduce)").matches&&scrollY<9)document.documentElement.classList.add("ouvre")}catch{}</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -22,7 +23,9 @@
 <section class="voyage" data-voyage aria-label="Les donuts de la boutique">
   <div class="scene" data-scene>
     <div class="mots" aria-hidden="true" data-mots></div>
+    <div class="entree" data-entree><div class="enseigne"><img src="img/p-neon.webp" alt="" width="1024" height="1365"><img class="neon" src="img/p-neon.webp" alt="" width="1024" height="1365"></div></div>
     <canvas data-canvas aria-hidden="true"></canvas>
+    <button class="passer" type="button" data-passer>Passer</button>
     <div class="etape accueil" data-etape>
       <h1>C’est un<br>nuage en<br>bouche.</h1>
       <div class="bas">
@@ -176,7 +179,6 @@
   <p class="retour" role="status" data-retour></p>
 </dialog>
 <script src="three.min.js"></script>
-<script src="profils.js"></script>
 <script src="tarifs.js"></script>
 <script src="donut3d.js"></script>
 <script src="app.js"></script>

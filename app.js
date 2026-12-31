@@ -141,7 +141,7 @@
   $('[data-rail]').innerHTML = '<i></i>'.repeat(N + 1);
   const etapes = $$('[data-etape]'), mots = $$('[data-mots] span'), points = $$('[data-rail] i');
   const FONDS = ['#f7a8b8', ...STARS.map(n => n[3])].map(h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)));
-  let D = null, st = null, dim = null, pos = 0, rx = 0, ry = 0, vx = 0, tx = 0, ty = 0, tire = null, tour = 0, entree = 0, t0 = 0;
+  let lent = .016, allege = 0, D = null, st = null, dim = null, pos = 0, rx = 0, ry = 0, vx = 0, tx = 0, ty = 0, tire = null, tour = 0, entree = 0, t0 = 0;
   const cible = () => clamp((scrollY - voyage.offsetTop) / (voyage.offsetHeight - innerHeight)) * N;
   function decor(p) {
     const i = Math.min(N - 1, Math.floor(p)), k = doux(clamp((p - i - .45) / .1)), a = FONDS[i], b = FONDS[i + 1];
@@ -150,28 +150,40 @@
     mots.forEach((m, j) => { const d = p - (j + 1); m.style.opacity = clamp(1.7 - Math.abs(d) * 3); m.style.transform = `translate3d(${-d * 60}%,0,0)`; });
     points.forEach((x, j) => x.classList.toggle('ici', Math.round(p) === j));
   }
+  /* ouverture : t = temps depuis que le donut sort de l'enseigne */
+  const racine = document.documentElement, entr = $('[data-entree]'), ens = entr.querySelector('.enseigne'); let intro = racine.classList.contains('ouvre'), it = -1, vol = null; const debut = performance.now();
+  const finIntro = () => { if (!intro) return; intro = false; if (it < 0) entree = 0; try { sessionStorage.vu = 1; } catch {} racine.classList.replace('ouvre', 'arrive'); entr.remove(); $('[data-passer]').remove(); if (vol) { st.s.remove(vol); vol = null; } };
+  $('[data-passer]').onclick = finIntro; if (intro) setTimeout(() => { if (it < 0) finIntro(); }, 9000);
+  function ouverture(now) {
+    if (!vol || now - debut < 2100) return; if (it < 0) { it = now; $('[data-passer]').style.display = 'none'; const b = ens.getBoundingClientRect(); vol.rond = { x: b.left + b.width * .543 - dim.w / 2, y: b.top + b.height * .182 - dim.h / 2, r: b.width * .066 }; }
+    const k = (now - it) / 1750, tan = Math.tan(14 * Math.PI / 180), H = dim.h / 2, q = Math.min(1, k), d0 = H / (tan * vol.rond.r), d = d0 * Math.pow(.17 / d0, doux(Math.min(1, k * .94 + .06)) * .35 + q * .65), g = Math.pow(1 - q, 1.4), px = d * tan / H;
+    const x = vol.rond.x * g, y = vol.rond.y * g; vol.visible = true; vol.position.set(x * px, -y * px, 9 - d); vol.scale.setScalar(Math.min(1, k / .1)); vol.rotation.set(-.75 * g, .5 * g, 4.2 * g);
+    const r = .5 / d / tan * H * Math.min(1, k / .1), m = `radial-gradient(circle at ${dim.w / 2 + x}px ${dim.h / 2 + y}px,#0000 ${r - 1}px,#000 ${r}px)`; entr.style.webkitMaskImage = entr.style.maskImage = m; ens.style.transform = `scale(${1 + q * q * 1.1})`;
+    if (k >= 1) finIntro();
+  }
   function image(now) {
     requestAnimationFrame(image); const r = voyage.getBoundingClientRect(); if (r.bottom < 0 || document.hidden) return;
-    const dt = Math.min(.05, (now - t0) / 1000 || .016); t0 = now; const c = cible(); pos = calme ? c : lerp(pos, c, 1 - Math.exp(-dt * 9)); decor(pos);
-    if (!D) return; entree = Math.min(1, entree + dt / 1.1); const e = calme ? 1 : 1 - Math.pow(1 - entree, 4), t = calme ? 0 : now / 1000;
+    const dt = Math.min(.05, (now - t0) / 1000 || .016); t0 = now; if (D && D.n[N - 1] && !intro) { lent = lent * .96 + dt * .04; if (lent > .024 && allege < 2) { allege++; lent = .016; dim = st.taille(allege); } } const c = cible(); pos = calme ? c : lerp(pos, c, 1 - Math.exp(-dt * 9)); decor(pos);
+    if (!D) return; if (intro) ouverture(now); entree = intro && (it < 0 || now - it < 1180) ? 0 : Math.min(1, entree + dt / 1.1); const e = calme ? 1 : 1 - Math.pow(1 - entree, 4), t = calme ? 0 : now / 1000;
     if (!tire) { vx *= Math.exp(-dt * 2.4); tour += vx * dt; const ret = Math.round(tour / (2 * Math.PI)) * 2 * Math.PI; if (Math.abs(vx) < 1.2) tour = lerp(tour, ret, 1 - Math.exp(-dt * 3)); }
     rx = lerp(rx, tx, .07); ry = lerp(ry, ty, .07);
     const { vw, vh } = dim, large = vw > vh, R = large ? vh * .33 : Math.min(vw * .43, vh * .195);
     const place = (o, x, y, s, a, b, g) => { o.visible = Math.abs(x) < vw / 2 + s * 1.6 && Math.abs(y) < vh / 2 + s * 1.6; o.position.set(x, y, s < R * .7 ? -1.2 : 0); o.scale.setScalar(s); o.rotation.set(a, b, g); o.om.visible = o.visible; o.om.position.set(x + s * .1, y - s * .34, -s * .9); o.om.scale.setScalar(s); };
-    // accueil : trois donuts sirène
+    // accueil : le Bueno et sa barre, le Citron, le Simpson
     const H = large ? [[.23, .02, 1.12, .2], [.40, .34, .6, -.5], [.03, -.35, .52, .6]] : [[.07, -.058, .9, .2], [-.4, -.2, .36, -.5], [.45, .1, .4, .6]];
     H.forEach(([x, y, s, g], j) => { const o = D.h[j], f = pos, w = Math.sin(t * .9 + j * 2) * .05; if (!o) return;
-      place(o, vw * x + f * vw * (.5 + j * .35) * (j === 1 && !large ? -1 : 1), vh * (y + w * .25) + f * vh * (.9 + j * .3) - (1 - e) * vh * (1 + j * .3), R * s, -.42 + rx * .8 + w * 2 + f * 1.4, .34 * (j % 2 ? -1 : 1) + ry + w + (j ? 0 : tour), g + f * 2.6 + (1 - e) * 3); });
+      place(o, vw * x + f * vw * (.5 + j * .35) * (j === 1 && !large ? -1 : 1), vh * (y + w * .25) + f * vh * (.9 + j * .3) + (1 - e) * vh * (1 + j * .3), R * s, (j ? -.6 : -.92) + rx * .8 + w * 2 + f * 1.4, .34 * (j % 2 ? -1 : 1) + ry + w + (j ? 0 : tour), g + f * 2.6 + (1 - e) * 3); if (intro && !entree) o.visible = o.om.visible = false; });
     D.n.forEach((o, j) => { if (!o) return; const d = pos - (j + 1), s = Math.sign(d) * Math.pow(Math.abs(d), 1.25);
-      place(o, large ? vw * .235 - s * vw * .95 : -s * vw * 1.25, vh * (large ? 0 : .015) + Math.abs(s) * vh * .12 * (d > 0 ? 1 : -1), R * 1.06, -.3 + rx + Math.sin(t * .8) * .05, .28 * Math.sin(t * .55) + ry + s * .9 + (Math.abs(d) < .5 ? tour : 0), s * 3.1); });
+      place(o, large ? vw * .235 - s * vw * .95 : -s * vw * 1.25, vh * (large ? 0 : .015) + Math.abs(s) * vh * .12 * (d > 0 ? 1 : -1), R * 1.06, -.5 + rx + Math.sin(t * .8) * .05, .28 * Math.sin(t * .55) + ry + s * .9 + (Math.abs(d) < .5 ? tour : 0), s * 3.1); });
     st.r.render(st.s, st.cam);
   }
   (async () => {
     requestAnimationFrame(image);
-    try { st = window.Donut3D.scene($('[data-canvas]')); } catch { document.documentElement.classList.add('no3d'); return; }
-    const o = () => { dim = st.taille(); }; o(); addEventListener('resize', o); D = { h: [], n: [] };
-    const met = (l, i, k) => window.Donut3D.donut(k).then(g => { g.om = st.ombre(); st.s.add(g, g.om); l[i] = g; });
-    await Promise.all(['sirene-rose', 'sirene-eau', 'sirene-violet'].map((k, i) => met(D.h, i, k))); entree = 0;
+    try { st = await window.Donut3D.scene($('[data-canvas]')); } catch { document.documentElement.classList.add('no3d'); finIntro(); return; }
+    const o = () => { dim = st.taille(allege); }; o(); addEventListener('resize', o); D = { h: [], n: [] };
+    const met = (l, i, k) => window.Donut3D.donut(k).then(g => { g.om = st.ombre(); st.s.add(g, g.om); g.position.z = 40; g.updateMatrixWorld(); st.r.render(st.s, st.cam); /* envoyé à la carte graphique avant d'être vu */ g.visible = g.om.visible = false; l[i] = g; });
+    const v = intro && window.Donut3D.donut('framboise').then(g => { if (!intro) return; g.visible = false; st.s.add(g); st.r.compile(st.s, st.cam); vol = g; });
+    await Promise.all(['bueno', 'citron', 'simpson'].map((k, i) => met(D.h, i, k))); entree = 0; await v; st.r.compile(st.s, st.cam);
     for (const [i, n] of STARS.entries()) await met(D.n, i, n[0]);
     // le doigt fait tourner, la souris penche
     scn.addEventListener('pointerdown', e => { if (e.target.closest('button,a')) return; tire = { x: e.clientX, t: performance.now() }; });
