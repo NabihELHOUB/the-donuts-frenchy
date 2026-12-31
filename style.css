@@ -27,7 +27,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 @media(min-width:960px){.haut nav{display:flex}}
 
 /* le voyage */
-.voyage{position:relative;height:640vh;height:640svh;background:var(--rose)}
+.voyage{position:relative;height:750vh;height:750svh;background:var(--rose)}
 .scene{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;touch-action:pan-y;background:var(--rose)}
 .scene>canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2}
 .mots{position:absolute;inset:0;z-index:1;font-family:var(--titre);letter-spacing:-.03em;line-height:.92;text-align:center;color:#fff;text-shadow:0 .035em 0 #3b170d2e}
@@ -265,3 +265,151 @@ footer{position:relative;padding-top:70px}.bouchees{position:absolute;left:0;top
 @media(max-height:500px) and (orientation:landscape){.fiche{bottom:18px;border-width:5px;padding:9px 12px}.mur-scene .stand{top:26svh}.auvent{top:-40px}}
 #avis{scroll-margin-top:-165svh}#instagram{scroll-margin-top:-70svh}
 @media(prefers-reduced-motion:reduce){#avis,#instagram{scroll-margin-top:0}.defile,.obturateur,.tire,.couvercle{display:none}.mesure{padding-top:80px}.yeux,.mur-scene{height:100svh}.avis{padding-bottom:60px}.insta{margin-top:0;padding-top:80px!important}.grille li:not(.vu) .rond :is(img,canvas){transform:none;opacity:1}}
+
+
+/* ================= décors photo : toujours derrière, toujours plein écran ================= */
+.scene{background:#9a93ad}.monde{-webkit-mask-size:100% 100%;mask-size:100% 100%;overflow:hidden}.monde img{inset:0;width:100%;height:100%;object-fit:cover}.m3 img{object-position:50% 60%}
+.m0::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(#1c152000,#1c1520b3)}
+.accueil .bas{color:#fff;text-shadow:0 1px 10px #1c1520b3}.accueil .colle{text-shadow:none}
+.mots span:nth-child(1){color:#b3203c;text-shadow:none}.mots span:nth-child(2),.mots span:nth-child(4){color:#3b170d;text-shadow:none}.mots span:nth-child(5){color:#ffe6c2}
+/* une photo de lieu, posée comme un fond qui couvre l'écran : ce qu'on pose dessus reste à sa place */
+.echoppe{position:absolute;left:50%;top:50%;translate:-50% -50%;aspect-ratio:2736/1536;width:max(100vw,178.2vh);width:max(100vw,178.2svh);transform-origin:50% 60%;will-change:transform}.echoppe>img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+@media(max-aspect-ratio:9/10){.echoppe{aspect-ratio:1536/2736;width:max(100vw,56.2vh);width:max(100vw,56.2svh)}}
+.pose{position:absolute;border-radius:50%;background:radial-gradient(#1a0d06cc,#1a0d0666 45%,#0000 70%)}
+/* ouverture */
+.ouvre .entree{background:#17100c}.entree .stand{aspect-ratio:2736/1536;left:50%;bottom:auto;margin:0;opacity:1;width:max(100vw,178.2svh);position:absolute;transform-origin:50% 55%}.entree .stand>img{height:100%}
+.entree .rayons{inset:auto;left:26%;right:26%;top:62%;height:18%;display:flex;justify-content:space-between;align-items:flex-end}.entree .rayons canvas{position:relative;translate:none;width:19%;aspect-ratio:1;object-fit:fill}
+@media(max-aspect-ratio:9/10){.entree .stand{aspect-ratio:1536/2736;width:max(100vw,56.2svh)}.entree .rayons{left:16%;right:16%;top:56%;height:18%}.entree .rayons canvas{width:21%;margin:0 -.6%}}
+/* défilé : les donuts roulent sur la dernière scène, encore en place dessous */
+.defile{position:relative;z-index:4;margin-top:-210vh;margin-top:-210svh;background:none;pointer-events:none}
+/* prix */
+.kiosque{max-width:1060px}.cadre{padding-top:44px}.cadre ul{grid-template-columns:1fr 1fr;gap:14px}.cadre li button,.cadre li:nth-child(n) button{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;padding:0 0 14px;background:#fff;overflow:hidden;border-radius:14px;height:100%}
+.vue{position:relative;display:block;grid-column:1/-1;aspect-ratio:4/3;overflow:hidden;background:#e9a7b0}.fond-vue{position:absolute;inset:0}.fond-vue.carre{inset:auto;left:0;width:100%;aspect-ratio:1;top:-16.6%}.fond-vue.bas{top:-31%}.vue img{width:100%;height:100%;object-fit:cover}.vue canvas.d3{position:absolute;translate:-50% -50%;max-width:none}
+.quoi{padding-left:14px}.cadre li b{padding-right:14px}.quoi small{white-space:normal}
+.etudiant{display:grid;grid-template-columns:1fr;padding:0;overflow:hidden;rotate:none}.etudiant p{padding:14px 18px 18px;align-self:center}@media(min-width:760px){.etudiant{grid-template-columns:1fr 1fr}.etudiant p{font-size:19px}.etudiant b{font-size:28px;line-height:1.2}}
+@media(max-width:430px){.cadre ul{gap:10px}.cadre li button,.cadre li:nth-child(n) button{grid-template-columns:1fr;padding:0 0 12px}.quoi{padding:4px 10px 0}.cadre li b{padding:0 10px;font-size:25px}}
+/* Dubaï */
+.dubai{padding:0 0 90px;color:#fff6e0;background:linear-gradient(#c9efeb 0,#c9efeb 20svh,#3f3a1c 80svh)}.dubai>p,.dubai>blockquote{padding:0 var(--marge)}.dubai .or{top:-22svh}
+.salle,.cote{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;-webkit-mask:linear-gradient(#0000,#000 22%,#000 86%,#0000);mask:linear-gradient(#0000,#000 22%,#000 86%,#0000)}.dubai .salle h2{position:absolute;left:0;right:0;top:25svh;padding:0 var(--marge);color:#fff;text-shadow:0 3px 22px #2a2208d9}
+.salle .gros-donut{position:absolute;margin:0;max-width:none;left:50%;top:95%;width:31%;transform:translate3d(-50%,-100%,0)}.salle .pose{left:37%;width:26%;top:86%;height:8%}
+/* le muret */
+.planches{background:linear-gradient(#3f3a1c,#241310 60%)}.planches .bois{inset:auto 0 0;height:22px;object-fit:cover;box-shadow:0 10px 14px #0008}.planches canvas{margin-bottom:14px}
+.muret>h2{text-align:center;max-width:17em;margin:auto;padding:60px var(--marge) 20px;font-size:clamp(27px,3.9vw,56px)}.mur-scene{height:180vh;height:180svh}.mur-scene .colle-haut{background:none;-webkit-mask:linear-gradient(#0000,#000 14%,#000 86%,#0000);mask:linear-gradient(#0000,#000 14%,#000 86%,#0000)}
+.mur-scene .panneau-photo{position:absolute;left:33.5%;top:auto;bottom:18.5%;width:33%;border-radius:4px;overflow:hidden;border:6px solid #9b7040;border-bottom-width:9px;box-shadow:0 10px 24px #0009}.mur-scene .pose{left:28%;width:44%;top:78.5%;height:6%}
+@media(max-aspect-ratio:9/10){.mur-scene .panneau-photo{left:16.5%;width:67%;bottom:25.5%}.mur-scene .pose{left:12%;width:76%;top:73%;height:3.4%}.salle .gros-donut{width:66%;top:92%}.salle .pose{left:22%;width:56%;top:87%;height:5%}}
+/* la mer */
+.sabrina{padding:0 0 100px;background:linear-gradient(var(--rose) 0,var(--rose) 24svh,#1f5a66 80svh)}.mesure{padding-bottom:90px}.cote{height:115vh;height:115svh;margin:0;-webkit-mask:linear-gradient(#0000,#000 26%,#000 84%,#0000);mask:linear-gradient(#0000,#000 26%,#000 84%,#0000)}.cote .echoppe{width:max(100vw,205svh)}.cote>h2{position:absolute!important;top:17svh;left:0;right:0;margin:auto;color:#12333d}
+.houle{-webkit-mask:linear-gradient(#0000 47%,#000 56%);mask:linear-gradient(#0000 47%,#000 56%);will-change:transform}.echoppe .flotte{position:absolute;max-width:none;-webkit-mask:linear-gradient(#000 74%,#0000 88%);mask:linear-gradient(#000 74%,#0000 88%)}
+.flotte.c{left:50%;top:70%;width:25%}.flotte.a{left:28%;top:60%;width:9%}.flotte.b{left:72%;top:62%;width:11%}
+@media(max-aspect-ratio:9/10){.cote .echoppe{width:max(100vw,64.7svh)}.flotte.c{top:67%;width:60%}.flotte.a{left:26%;top:50.5%;width:19%}.flotte.b{left:74%;top:53%;width:23%}}
+.sabrina-texte{background:#1f5a66;padding-bottom:110px}
+/* par le trou */
+.trou{position:relative;z-index:2;height:220vh;height:220svh}.trou .colle-haut{background:#1f5a66}.trou canvas,.trou i{position:absolute;left:50%;top:50%;max-width:none}.trou canvas{width:min(84vw,66svh);scale:1;will-change:transform}.trou i{width:calc(min(84vw,66svh)*.25);aspect-ratio:1;border-radius:50%;background:var(--jaune);will-change:transform}.trou h2{position:absolute;left:0;right:0;top:42%;text-align:center;font-size:clamp(36px,7vw,96px);opacity:0;padding:0 var(--marge)}
+.avis{padding-bottom:40px}.avis .intro{margin-top:-20svh}.rayon{-webkit-mask:linear-gradient(#000 70%,#0000);mask:linear-gradient(#000 70%,#0000)}
+/* le fil de photos */
+.fil{position:relative;display:flex;gap:14px;padding:0 14px;height:135vh;height:135svh;overflow:hidden;align-items:center;background:linear-gradient(var(--jaune),var(--creme))}.fil>div{flex:1;display:grid;gap:14px;will-change:transform}.fil img{width:100%;aspect-ratio:4/5;object-fit:cover;background:#fff;padding:5px;box-shadow:0 10px 20px #3b170d33}.fil::before,.fil::after{content:"";position:absolute;z-index:1;left:0;right:0;height:26%}.fil::before{top:0;background:linear-gradient(var(--jaune),#ffcf1f00)}.fil::after{bottom:0;background:linear-gradient(#fff0df00,var(--creme))}
+.insta{margin-top:0;padding-top:30px!important}#avis{scroll-margin-top:-160svh}#instagram{scroll-margin-top:0}
+/* la box attend : photo entière */
+.photo-neon{-webkit-mask:none;mask:none;padding:56px var(--marge) 0}.photo-neon img,.attend .photo-neon img{width:100%;max-width:460px;height:auto;aspect-ratio:3/4;object-fit:cover;margin:auto;border-radius:18px;-webkit-mask:none;mask:none;box-shadow:0 24px 50px #000a}.photo-neon i{display:none}.etapes-box{margin-top:40px}@media(min-width:900px){.photo-neon{padding:90px 0 90px var(--marge)}.attend .photo-neon img{width:min(100%,60svh);max-width:none}.etapes-box{margin:0}}
+/* le jour se lève */
+.infos{background:#241310;padding-top:46vh;padding-top:46svh;margin-top:-1px}.aube{position:absolute!important;inset:0;overflow:hidden}.aube img{width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 0;-webkit-mask:linear-gradient(#0000,#000 38svh);mask:linear-gradient(#0000,#000 38svh);will-change:transform;transform-origin:50% 0}.aube i{position:absolute;inset:0;background:#241310cc}
+.plaque{background:#fff8efF2;border-radius:22px;padding:30px clamp(20px,3vw,40px);align-self:start}.questions h2{color:#fff;text-shadow:0 2px 14px #1c1520cc}
+/* fin */
+.ferme{width:min(88vw,620px)}.ferme img{width:100%;height:auto;margin:0;border-radius:18px;-webkit-mask:radial-gradient(75% 75%,#000 62%,#0000);mask:radial-gradient(75% 75%,#000 62%,#0000)}
+@media(prefers-reduced-motion:reduce){.voyage{height:640svh}.trou{height:100svh}.trou canvas{display:none}.trou i{transform:scale(40)!important}.trou h2{opacity:1!important;transform:none!important}.mur-scene{height:100svh}.fil{display:none}#avis{scroll-margin-top:0}.aube i{opacity:0!important}}
+@media(max-height:500px) and (orientation:landscape){.salle,.cote{min-height:0}}
+.carte{margin-top:-72vh;margin-top:-72svh;z-index:5}.sabrina>h2{position:absolute;z-index:2;top:17svh;left:0;right:0;color:#12333d}
+.mesure{z-index:2;clip-path:inset(-60svh 0 -60svh 0)}.poses{overflow:visible;clip-path:inset(0 0 -60svh 0)}
+@media(prefers-reduced-motion:reduce){.carte{margin-top:0}}
+.carte{margin-top:-44vh;margin-top:-44svh}@media(prefers-reduced-motion:reduce){.carte{margin-top:0}}
+@media(max-aspect-ratio:9/10){.mots span:nth-child(4){color:#fff6e6;text-shadow:0 3px 16px #3b170dcc}}
+/* pendant l'ouverture, rien de caché plus bas ne doit élargir la page (bande beige à droite) */
+.ouvre body{position:relative;height:100vh;height:100svh;overflow:hidden}
+
+/* ===== scènes filmées ===== */
+.echoppe>.film,.entree video{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;opacity:0}.film.pret,.entree video.pret{opacity:1}
+.ouvre .entree{background:#17100c}.entree .echoppe{will-change:transform}
+.salle{height:240vh;height:240svh;overflow:visible;-webkit-mask:none;mask:none}.salle .colle-haut{min-height:560px;-webkit-mask:linear-gradient(#0000,#000 var(--ha,0%),#000 var(--ba,100%),#0000);mask:linear-gradient(#0000,#000 var(--ha,0%),#000 var(--ba,100%),#0000)}.dubai .salle h2{top:20svh}
+.trou{height:330vh;height:330svh}.trou .colle-haut{background:var(--jaune);-webkit-mask:none;mask:none}.trou i{inset:0;left:0;top:0;width:auto;aspect-ratio:auto;border-radius:0;background:var(--jaune);opacity:0;transform:none}.trou canvas.film{left:0;top:0;width:100%;transform:none}
+.sabrina-texte{padding-bottom:150px}
+@media(prefers-reduced-motion:reduce){.salle{height:100svh}.trou{height:100svh}.trou canvas{display:block}.trou i{transform:none!important;opacity:1!important}}
+@media(max-aspect-ratio:9/10){.cote{height:100vh;height:100svh}.cote .echoppe{width:max(100vw,56.2svh)}.cote>h2{top:15svh}}
+
+/* téléphone vert */
+.combine{width:21px;height:21px;flex:none;color:#1a9e48}.boutons .combine{display:inline-block;vertical-align:-4px;margin-right:8px}
+/* le vrai cadre en bois : coins et baguettes pris sur la photo, ampoules répétées en entier */
+.prix-s{padding-left:6px;padding-right:6px}.kiosque{max-width:1080px}
+.cadre{--b:clamp(46px,9vw,104px);border:var(--b) solid #4a2113;border-image:url(m/ph/cadre.webp) 316 369 354 373/calc(var(--b)*1.311) calc(var(--b)*1.531) calc(var(--b)*1.469) calc(var(--b)*1.548) round;padding:18px 6px 14px;background:#efe3cb url(m/ph/lambris.webp) 50% 0/min(700px,150%);background-clip:border-box;box-shadow:0 30px 60px #2a060dcc,0 4px 8px #2a060d99}.cadre::before{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 14px 26px -8px #3b170d8c,inset 0 0 40px #ffc97a4d}.ampoules{display:none}
+.cadre>*{position:relative}.cadre h2{color:#a81c37;margin:6px 0 4px}
+.cadre ul{grid-template-columns:1fr;gap:26px;margin-top:16px}.cadre li button,.cadre li:nth-child(n) button{display:grid;grid-template-columns:54% 1fr;gap:12px;align-items:center;padding:0;background:none;border-radius:0;overflow:visible;min-height:0;height:auto;color:inherit}.cadre li:nth-child(even) button{grid-template-columns:1fr 54%}.cadre li:nth-child(even) .objet{order:2}
+.objet,.etudiant img{display:block;width:100%;height:auto;filter:drop-shadow(0 2px 1px #2a0f0699) drop-shadow(0 9px 8px #2a0f0680) drop-shadow(0 22px 22px #2a0f0640)}.cadre li:nth-child(4n+1) .objet{rotate:-3deg}.cadre li:nth-child(4n+2) .objet{rotate:2.5deg}.cadre li:nth-child(4n+3) .objet{rotate:-2deg}.cadre li:nth-child(4n) .objet{rotate:1.6deg}
+.cadre .quoi{padding:0;font-size:18px;font-weight:800;line-height:1.2;text-align:left}.cadre li:nth-child(even) .quoi{text-align:right}.cadre li .quoi b{display:block;padding:0;font-size:clamp(33px,8.600vw,50px);line-height:1.05;margin:3px 0 4px}.cadre .quoi small{font-size:15.5px;font-weight:600}
+.cadre .etudiant{display:block;background:none;border-radius:0;overflow:visible;margin:30px 0 22px;padding:0;text-align:center}.cadre .etudiant p{padding:16px 0 0;font-size:17px}.cadre .etudiant b{font-size:25px;line-height:1.1}.cadre .etudiant strong{display:block;font:400 40px/1.1 var(--titre);color:#a81c37;margin:2px 0 4px}
+.cadre details{background:#fffaf0;border-radius:3px;box-shadow:0 1px 2px #2a0f0680,0 8px 12px -4px #2a0f0666}
+@media(min-width:760px){.cadre{padding:26px 34px 30px}.cadre ul{grid-template-columns:1fr 1fr;gap:40px 46px}.cadre li:nth-child(n) button{grid-template-columns:58% 1fr}.cadre li:nth-child(even) .objet{order:0}.cadre li:nth-child(even) .quoi{text-align:left}.cadre .quoi{font-size:21px}.cadre .etudiant{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;text-align:left;margin:44px 0 30px}.cadre .etudiant b{font-size:34px}.cadre .etudiant strong{font-size:60px}}
+/* la mer se fond dans le glaçage : même fond, aucune coupure */
+.trou{height:420vh;height:420svh}.trou .colle-haut{background:#1f5a66}.trou h2{z-index:2}.sabrina,.sabrina-texte{padding-bottom:0}.sabrina-texte{padding-bottom:70px}
+/* les vraies guirlandes */
+.attend{background:#0b0605}.guirlande{position:relative;left:auto;top:auto;grid-column:1/-1;height:auto;aspect-ratio:16/10;max-height:110svh;width:100%;overflow:hidden;margin-top:-1px;background:linear-gradient(var(--creme),#f0b48f 16%,#a8606a 34%,#3a1f2b 56%,#0b0605 80%)}.guirlande .echoppe{top:auto;bottom:0;translate:-50% 0;width:100%;min-width:100%;-webkit-mask:linear-gradient(#0000 2%,#000 44%,#000 78%,#0000);mask:linear-gradient(#0000 2%,#000 44%,#000 78%,#0000)}@media(max-aspect-ratio:9/10){.guirlande{aspect-ratio:auto;height:150vw}.guirlande .echoppe{width:100%;bottom:-32%}}
+.photo-neon{padding-top:0}
+/* la rue */
+.infos{display:block;background:var(--creme);padding:0 0 60px;margin:0}.rue{position:relative;overflow:hidden;height:56vw;min-height:640px;background:linear-gradient(#0b0605,#0b0605 20%,#0000 60%);-webkit-mask:linear-gradient(#000 88%,#0000);mask:linear-gradient(#000 88%,#0000)}.rue .echoppe{width:max(100vw,1140px);top:0;translate:-50% 0;transform-origin:56% 55%;container-type:inline-size}.rue .echoppe>img{-webkit-mask:linear-gradient(#0000,#000 16%);mask:linear-gradient(#0000,#000 16%)}
+.plaque-rue{position:absolute;left:46.6%;top:7.4%;width:20.6%;height:20.6%;display:flex;flex-direction:column;justify-content:center;text-align:center;color:#fff;text-decoration:none;font:800 2.05cqw/1.08 Figtree;letter-spacing:.01em}.plaque-rue small{font-size:.6em;font-weight:700;margin-bottom:.35em;opacity:.9}
+.ardoise{position:absolute;left:45%;top:41.5%;width:23.2%;height:47.5%;color:#fdf6e6;padding:1.1cqw 1.2cqw;display:flex;flex-direction:column;justify-content:space-between;text-shadow:0 0 1px #fff6}.ardoise h2{font-size:2.55cqw;line-height:1.02;color:#ffd84a;margin:0}.ardoise .etat{margin:0;font-size:1.12cqw;line-height:1.3;font-weight:700;display:flex;gap:.6em;align-items:baseline}.ardoise .heures{margin:0;font:inherit;display:grid;gap:.7cqw}.ardoise .heures div{border-top:1px dashed #fff6;padding-top:.6cqw}.ardoise dt{font:600 1.15cqw/1.25 Figtree}.ardoise dt::first-letter{text-transform:uppercase}.ardoise dd{margin:0;font:400 1.8cqw/1.1 var(--titre)}.ardoise .auj{color:#ffd84a}.ardoise .non dd{color:#ff9aa6}.ardoise .cde{margin:0;font-size:1.05cqw;font-weight:600;line-height:1.3}
+.infos .boutons{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:26px var(--marge) 0;margin:0}.infos .clair{background:#fff}.questions{max-width:820px;margin:0 auto;padding:70px var(--marge) 0}.questions h2{color:var(--choc);text-shadow:none}
+@media(max-aspect-ratio:9/10){.rue{height:199vw;min-height:0}.rue .echoppe{width:112vw}.plaque-rue{left:16%;top:22%;width:68%;height:13%;font-size:6.400cqw}.ardoise{left:12%;top:46%;width:76%;height:46%;padding:3cqw}.ardoise h2{font-size:8.600cqw}.ardoise .etat{font-size:3.700cqw}.ardoise dt{font-size:3.800cqw}.ardoise dd{font-size:6cqw}.ardoise .cde{font-size:3.500cqw}.ardoise .heures{gap:2cqw}.ardoise .heures div{padding-top:1.600cqw}}
+/* les crocs */
+.infos{padding-bottom:26svh;background:linear-gradient(var(--creme) 70%,#e23a55)}.croque{position:relative;height:260vh;height:260svh;margin-top:-1px;background:#e23a55}.croque .echoppe{-webkit-mask:linear-gradient(#0000,#000 16%);mask:linear-gradient(#0000,#000 16%)}.croque+footer{margin-top:0;padding-top:40px}
+@media(prefers-reduced-motion:reduce){.trou,.croque{height:100svh}}
+
+.cadre{background-size:min(820px,170%) auto}.coeurs{-webkit-mask:linear-gradient(#000 78%,#0000 96%);mask:linear-gradient(#000 78%,#0000 96%)}
+@media(max-width:759px){.cadre{padding:14px 2px 12px}.cadre li button,.cadre li:nth-child(n) button{grid-template-columns:56% 1fr;gap:9px}.cadre li:nth-child(even) button{grid-template-columns:1fr 56%}.cadre li .objet{width:112%;max-width:none}.cadre li:nth-child(odd) .objet{margin-left:-12%}.cadre li .quoi b{font-size:clamp(24px,7.300vw,44px);white-space:nowrap}.cadre .quoi{font-size:17px}.cadre .quoi small{font-size:14.5px}.cadre .etudiant b{font-size:22px}.cadre .etudiant img{width:112%;max-width:none;margin-left:-6%}}
+@media(max-aspect-ratio:9/10){.rue{height:218vw}.rue .echoppe{width:138vw;top:-24vw;translate:-57.300% 0}.plaque-rue{left:34.4%;top:15.600%;width:47.900%;height:14%;font-size:5.600cqw}.ardoise{left:28.600%;top:44.200%;width:57.600%;height:43.200%;padding:2.200cqw 2.800cqw}.ardoise h2{font-size:7cqw}.ardoise .etat{font-size:2.900cqw}.ardoise dt{font-size:3cqw}.ardoise dd{font-size:5cqw}.ardoise .cde{font-size:2.800cqw}.ardoise .heures{gap:1.500cqw}.ardoise .heures div{padding-top:1.300cqw}}
+@media(max-width:759px){.cadre li button,.cadre li:nth-child(n) button{grid-template-columns:52% 1fr}.cadre li:nth-child(even) button{grid-template-columns:1fr 52%}.cadre li .objet{width:116%}.cadre li:nth-child(odd) .objet{margin-left:-16%}.cadre li .quoi b{font-size:clamp(22px,6.700vw,44px)}}
+@media(min-width:760px){.kiosque{max-width:1240px}.cadre li:nth-child(n) button{grid-template-columns:50% 1fr;gap:20px}.cadre li .quoi b{font-size:clamp(25px,3.500vw,46px);white-space:nowrap}}
+.rue::before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:9%;background:linear-gradient(#0b0605,#0b060500);pointer-events:none}
+@media(min-aspect-ratio:9/10){.cote .echoppe{top:auto;bottom:0;translate:-50% 0;width:max(100vw,176svh)}.cote,.cote.cote{height:max(116svh,56.2vw + 14svh);-webkit-mask:none;mask:none}.cote .echoppe{-webkit-mask:linear-gradient(#0000,#000 20%,#000 86%,#0000);mask:linear-gradient(#0000,#000 20%,#000 86%,#0000)}#t-sabrina{font-size:clamp(28px,4vw,76px);max-width:none!important;white-space:nowrap}}
+
+.croque{background:linear-gradient(#d8344f 40%,#462820 80%)}.croque .colle-haut{background:none}.croque .echoppe{-webkit-mask:linear-gradient(#0000,#000 12%,#000 var(--cb,100%),#0000);mask:linear-gradient(#0000,#000 12%,#000 var(--cb,100%),#0000)}.croque+footer{background:linear-gradient(#462820,var(--choc) 40%)}.infos{background:linear-gradient(var(--creme) 66%,#d8344f)}
+
+/* l'accueil : on est dans le stand, au même endroit que la dernière image du film */
+.entree>img,.entree>video{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}.scene{background:#17100c}
+.m0::after{content:"";position:absolute;inset:0;background:linear-gradient(#140904b8,#14090494 34%,#14090440 52%,#0000 62%)}.arrive .m0::after{animation:voile 1.6s .1s ease-out both}.ouvre .m0::after{opacity:0}.arrive .entree{display:block;position:absolute;inset:0;z-index:1;pointer-events:none;animation:part .6s linear both}@keyframes part{to{opacity:0}}@keyframes voile{from{opacity:0}}
+.accueil h1{color:#fff3e0;text-shadow:0 2px 0 #3b170d99,0 4px 24px #1409048c}.accueil{justify-content:flex-start;gap:min(20px,2.2svh);padding-top:max(92px,11.5svh)}.accueil h1{font-size:min(13.4vw,6.9svh)}.accueil .note{font-size:17px;text-wrap:balance}.mot-client{display:none}.accueil .colle{margin-bottom:10px}
+@media(min-aspect-ratio:9/10){.m0::after{background:linear-gradient(90deg,#140904b8,#14090494 34%,#0000 62%)}.accueil{justify-content:center;gap:3.4svh;padding-top:8svh;padding-bottom:4svh}.accueil h1{font-size:min(7vw,13.5svh)}.accueil .note{font-size:19px}}
+@media(max-height:700px) and (orientation:portrait){.accueil{padding-top:84px;gap:8px}.accueil h1{font-size:min(12.4vw,6.4svh)}.accueil .note{font-size:15.5px;line-height:1.3}.accueil .colle{margin-bottom:6px;padding:4px 13px 6px}.accueil .colle b{font-size:23px}}
+@media(max-height:500px) and (orientation:landscape){.accueil{padding-top:76px;padding-bottom:8px;gap:10px;justify-content:flex-start}.accueil h1{font-size:min(8vw,14svh)}.accueil .note{font-size:15px}}
+
+/* ===== tout en vraie matière (photos dans m/mat, faites par outils/mac/matieres.py) ===== */
+:root{--glace:#f6e8d0;--sol:900px}@media(min-width:900px){:root{--sol:max(1200px,100vw)}}
+/* la carte : du glaçage, des assiettes, de vrais vermicelles */
+.carte{background:var(--glace);padding-bottom:70px}.beige{background:var(--glace)!important}.carte::before{content:"";position:absolute!important;inset:0;-webkit-mask:linear-gradient(#0000 60svh,#000 110svh);mask:linear-gradient(#0000 60svh,#000 110svh)}.carte.pres::before{background:url(m/mat/creme.webp) 50% 0/var(--sol)}
+.grille .rond::before{background:url(m/mat/assiette.webp) 50%/101% var(--f);background-blend-mode:multiply;filter:drop-shadow(0 2px 2px #6b3f2059) drop-shadow(0 10px 9px #6b3f2040)}
+.coulis{position:absolute!important;z-index:3;left:0;top:calc(100% - 58px);width:100%;height:397px;pointer-events:none;-webkit-mask:linear-gradient(#0000,#000 52px);mask:linear-gradient(#0000,#000 52px)}
+/* les prix : tout le mur est en planches peintes */
+.prix-s{background:#b22a34;padding-top:330px}.prix-s.pres{background:#b22a34 url(m/mat/bois-rouge.webp) 50% 0/max(700px,100vw)}.prix-s::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#2a060d80,#0000 420px)}.kiosque{z-index:1}@media(min-width:700px){.coulis{top:calc(100% - 90px);-webkit-mask:linear-gradient(#0000,#000 84px);mask:linear-gradient(#0000,#000 84px)}.prix-s{padding-top:520px}}
+/* la nappe : du vrai tissu */
+.place,.nappe i{background:#a3dfe4}.place.pres,.place.pres .nappe i{background:#a3dfe4 url(m/mat/vichy.webp) var(--nx,50%) 0/var(--ns,cover)}.place.pres .nappe i:nth-child(2){background-position-y:-108px}.place.pres .nappe i:nth-child(3){background-position-y:-216px}.nappe{background:#b22a34}.place.pres .nappe{background:#b22a34 url(m/mat/bois-rouge.webp) 50% 100%/max(700px,100vw)}.nappe i{box-shadow:0 8px 14px -4px #2a060d8c}.place h2,.place .intro{text-shadow:0 0 14px #fff,0 0 5px #fff,0 0 2px #fff}
+.or img{height:auto;aspect-ratio:auto;filter:drop-shadow(0 5px 4px #2a180080)}
+/* murs */
+.dubai{background:linear-gradient(#a3dfe4 0,#a3dfe4 20svh,#3c3f1a 80svh)}.dubai::before{content:"";position:absolute!important;inset:120svh 0 0;-webkit-mask:linear-gradient(#0000,#000 60svh);mask:linear-gradient(#0000,#000 60svh)}.dubai.pres::before{background:url(m/mat/olive.webp) 50% 100%/var(--sol)}
+.muret{background:#291a14}.muret.pres{background:#291a14 url(m/mat/bois-sombre.webp) 50% 0/max(820px,100vw)}.planches{background:linear-gradient(#3c3f1a,#3c3f1a00 62%)}
+.mesure{background:var(--rose)}.mesure.pres{background:var(--rose) url(m/mat/rose.webp) 50% 0/max(1000px,100vw)}.poses :is(img,canvas){filter:drop-shadow(0 9px 8px #7a1f3a59)}
+.couvercle>div{background:none;border:0;border-image:url(m/mat/couvercle.webp) 60 70 60 70 fill/22px 26px stretch;border-style:solid;border-width:22px 26px}.couvercle img{mix-blend-mode:multiply;opacity:.93}
+/* sous la mer */
+.sabrina-texte{background:#1c5560}.sabrina-texte>*{position:relative}.sabrina-texte::before{content:"";position:absolute;inset:-6px 0 0;-webkit-mask:linear-gradient(#0000,#000 46%);mask:linear-gradient(#0000,#000 46%)}.sabrina.pres .sabrina-texte::before{background:linear-gradient(#0b2a3300 48%,#0b2a33 90%),url(m/mat/fond-marin.webp) 50% 100%/cover}@media(max-aspect-ratio:9/10){.sabrina.pres .sabrina-texte::before{background-image:linear-gradient(#0b2a3300 48%,#0b2a33 90%),url(m/mat/fond-marin-tel.webp)}}.trou .colle-haut{background:#0b2a33}.intro{text-wrap:balance}
+/* les avis : un mur peint, une barre en inox, des tickets imprimés */
+.avis{--tr:420svh;background:#ffcd22}.avis::before{content:"";position:absolute;inset:var(--tr) 0 0}.avis.pres::before{background:url(m/mat/jaune.webp) 50% 0/var(--sol)}.avis.pres .trou i{background:#ffcd22 url(m/mat/jaune.webp) 50% 100%/var(--sol)}@media(prefers-reduced-motion:reduce){.avis{--tr:100svh}}
+.tringle{height:66px;margin-top:0;background:url(m/mat/tringle.webp) 50% 0/auto 100% repeat-x;box-shadow:0 12px 14px -3px #5a3a0066,0 2px 3px #5a3a0080}@media(min-width:760px){.tringle{height:84px}}
+.mots-clients{margin-top:-26px;gap:12px;padding-bottom:80px}.mots-clients figure{flex-basis:min(74vw,310px);background:none;-webkit-mask:none;mask:none;padding:52px 34px 46px 24px;filter:drop-shadow(0 2px 1px #5a3a0066) drop-shadow(0 14px 11px #5a3a004d);font-family:ui-monospace,"SF Mono",Menlo,"Courier New",Courier,monospace;color:#1d1a1f;isolation:isolate}
+.mots-clients figure::before{left:0;top:0;margin:0;width:100%;height:100%;border-radius:0;z-index:-1;background:url(m/mat/ticket-1.webp) 0 0/100% 100%}.mots-clients figure:nth-child(3n+2)::before{background-image:url(m/mat/ticket-2.webp)}.mots-clients figure:nth-child(3n)::before{background-image:url(m/mat/ticket-3.webp)}
+.mots-clients figure{will-change:transform}.mots-clients figure::after{content:"";position:absolute;inset:44px 30px 40px 20px;background:url(m/mat/grain.webp) 0 0/210px;pointer-events:none}.mots-clients :is(img,canvas){mix-blend-mode:multiply}.entete{margin:0 0 14px;padding-bottom:12px;border-bottom:2px dashed;text-align:center;text-transform:uppercase;font-size:12.5px;line-height:1.5;font-weight:700;letter-spacing:.04em}
+.mots-clients blockquote,.mots-clients .fort blockquote{font-family:inherit;font-size:16px;line-height:1.5;font-weight:600;color:inherit;letter-spacing:-.02em}.mots-clients .fort blockquote{font-size:22px;line-height:1.3;font-weight:800;text-transform:uppercase}.mots-clients figcaption{border-color:currentColor;font-size:14px}.mots-clients :is(img,canvas){filter:grayscale(1) contrast(1.7) brightness(1.25);width:84px}
+.fil{background:linear-gradient(#ffcd22,var(--creme))}.fil::before{background:linear-gradient(#ffcd22,#ffcd2200)}
+.coeurs img{position:absolute;bottom:-110px;animation:monte-coeur linear infinite;filter:drop-shadow(0 7px 6px #7a3a2059)}
+.insta.pres{background:var(--creme) url(m/mat/crepi.webp) 50% 0/var(--sol)}
+.attend .etapes-box{z-index:1}.attend::before{content:"";position:absolute;inset:60vh 0 0;-webkit-mask:linear-gradient(#0000,#000 50vh,#000 80%,#0000);mask:linear-gradient(#0000,#000 50vh,#000 80%,#0000)}.attend.pres::before{background:linear-gradient(#0b060566,#0b060566),url(m/mat/bois-sombre.webp) 50% 0/max(820px,100vw)}.attend>*{position:relative}
+.questions{position:relative}
+/* l'ardoise de chaque donut */
+.fiche{background:none;border:solid #0000;border-width:11px;border-image:url(m/mat/ardoise.webp) 64 62 64 62 fill/11px stretch;border-radius:0;box-shadow:0 12px 22px #3b170d66;padding:11px 13px 13px 15px}
+.infos.pres{background:linear-gradient(#fff0df00 66%,#d8344f),var(--creme) url(m/mat/crepi.webp) 50% 0/var(--sol)}

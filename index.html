@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f7a8b8">
 <title>The Donut’s Frenchy, donuts frais à Cluses</title>
 <meta name="description" content="Donuts frais du jour à Cluses, Haute-Savoie : 3 € pièce, box de 4, 6 ou 12, murets pour vos fêtes. 175 rue Achille Benoît.">
-<script>try{if(!location.hash&&!sessionStorage.vu&&!matchMedia("(prefers-reduced-motion:reduce)").matches&&scrollY<9)document.documentElement.classList.add("ouvre")}catch{}</script>
+<script>try{if(!location.hash&&!sessionStorage.vu&&!matchMedia("(prefers-reduced-motion:reduce)").matches&&scrollY<9){history.scrollRestoration="manual";document.documentElement.classList.add("ouvre")}}catch{}</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,7 +16,7 @@
 <header class="haut">
   <a href="#top" class="logo" aria-label="The Donut’s Frenchy, accueil"><img src="img/logo.webp" alt="" width="72" height="72"></a>
   <nav aria-label="Sections"><a href="#carte">La carte</a><a href="#prix">Prix</a><a href="#muret">Le muret</a><a href="#avis">Avis</a><a href="#infos">Horaires</a></nav>
-  <a class="appel" href="tel:+33658981242"><i class="point" data-point></i><span data-statut>06 58 98 12 42</span></a>
+  <a class="appel" href="tel:+33658981242"><svg class="combine" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.800c1.400 2.800 3.800 5.100 6.600 6.600l2.200-2.200c.3-.3.7-.4 1-.2 1.100.4 2.300.6 3.600.6.600 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.600 21 3 13.400 3 4c0-.6.4-1 1-1h3.500c.6 0 1 .4 1 1 0 1.200.2 2.400.6 3.600.1.3 0 .7-.2 1z"/></svg><span data-statut>06 58 98 12 42</span></a>
 </header>
 
 <main id="top">
@@ -25,8 +25,7 @@
     <div class="mondes" aria-hidden="true" data-mondes></div>
     <div class="mots" aria-hidden="true" data-mots></div>
     <canvas data-canvas aria-hidden="true"></canvas>
-    <div class="mondes devant" aria-hidden="true" data-devant></div>
-    <div class="entree" data-entree aria-hidden="true"><img class="ciel-n a" src="m/nuage.webp" srcset="m/nuage.webp 2048w, m/4k/nuage.webp 3840w" sizes="100vw" alt=""><img class="ciel-n b" src="m/nuage.webp" srcset="m/nuage.webp 2048w, m/4k/nuage.webp 3840w" sizes="100vw" alt=""><img class="ciel-m" src="m/monts-rose.webp" srcset="m/monts-rose.webp 2048w, m/4k/monts-rose.webp 3840w" sizes="100vw" alt=""><i class="sol"></i><div class="stand" data-stand><img class="fond" src="m/stand-fond.webp" srcset="m/stand-fond.webp 2048w, m/4k/stand-fond.webp 3840w" sizes="100vw" alt="" width="1100" height="1292"><div class="rayons" data-rayons></div><div class="baie"><img class="volet" src="m/volet.webp" srcset="m/volet.webp 2048w, m/4k/volet.webp 3840w" sizes="100vw" alt=""></div><img class="face" src="m/stand-avant.webp" srcset="m/stand-avant.webp 2048w, m/4k/stand-avant.webp 3840w" sizes="100vw" alt="" width="1260" height="1480"><i class="halo"></i></div></div>
+    <div class="entree" data-entree aria-hidden="true"><img data-photo="entree" alt=""><video muted playsinline disablepictureinpicture preload="auto"></video></div>
     <button class="passer" type="button" data-passer>Passer</button>
     <div class="etape accueil" data-etape>
       <h1>C’est un<br>nuage en<br>bouche.</h1>
@@ -48,16 +47,16 @@
   <h2 id="t-carte">Lequel vous fait plaisir&nbsp;?</h2>
   <p class="intro">Touchez un donut pour le mettre dans votre box.</p>
   <ul class="grille" data-grille></ul>
+  <canvas class="coulis" data-p="coulis" aria-hidden="true"></canvas>
 </section>
 
 <section class="prix-s" id="prix" aria-labelledby="t-prix">
-  <svg class="coulis" data-p="coulis" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1000 400"><path class="corps"/><path class="reflet"/></svg>
-  <div class="kiosque"><img class="toit" src="m/auvent.webp" srcset="m/auvent.webp 2048w, m/4k/auvent.webp 3840w" sizes="100vw" alt="" width="1500" height="275" loading="lazy">
+  <div class="kiosque">
   <div class="cadre" data-ampoules>
     <h2 id="t-prix">Les prix</h2>
     <ul data-tarifs></ul>
     <p class="plus">Fourrage en supplément : 0,50 €</p>
-    <p class="etudiant"><b>Formule étudiant, 4&nbsp;€</b>1 donut et 1 boisson, chaude ou froide</p>
+    <div class="etudiant"><img src="m/ph/vueE.webp" alt="Plateau vu de dessus : un donut Nutella Biscuits, un cappuccino et un thé glacé" loading="lazy"><p><b>Formule étudiant</b><strong>4&nbsp;€</strong>1 donut et 1 boisson, chaude ou froide</p></div>
     <details><summary>Milkshakes et boissons</summary>
       <dl class="liste">
         <div><dt>Milkshake Bueno, Nutella, Vanille, Fraise, Oreo ou Caramel</dt><dd>4,50 €</dd></div>
@@ -70,7 +69,7 @@
       <dl class="liste"><div><dt>1 mini</dt><dd>1,50 €</dd></div><div><dt>Boîte de 4</dt><dd>5,50 €</dd></div><div><dt>Boîte de 6</dt><dd>8 €</dd></div><div><dt>Boîte de 12</dt><dd>15 €</dd></div><div><dt>Boîte de 20</dt><dd>24 €</dd></div></dl></details>
     <p class="releve">Menu de la boutique, <span data-releve></span></p>
   </div>
-  <div class="tablette" aria-hidden="true"><canvas class="d3" data-d="simpson" width="8" height="8"></canvas><canvas class="d3" data-d="citron" width="8" height="8"></canvas><canvas class="d3" data-d="maxi" width="8" height="8"></canvas><canvas class="d3" data-d="framboise" width="8" height="8"></canvas><img class="bois" src="m/etagere.webp" srcset="m/etagere.webp 2048w, m/4k/etagere.webp 3840w" sizes="100vw" alt="" loading="lazy"></div></div>
+  </div>
 </section>
 
 <section class="place" aria-labelledby="t-place">
@@ -82,8 +81,7 @@
 
 <section class="dubai" aria-labelledby="t-dubai">
   <div class="or" data-p="or" aria-hidden="true"></div>
-  <h2 id="t-dubai">Le Dubaï déborde.</h2>
-  <div class="dubai-scene" data-p="dubai"><svg class="creme" viewBox="-100 -40 200 80" aria-hidden="true"><path/></svg><canvas class="d3 gros-donut" data-d="gros" width="8" height="8" role="img" aria-label="Donut Dubaï : chocolat, feuilles d’or et crème pistache qui déborde"></canvas><div class="paillettes" aria-hidden="true"></div></div>
+  <div class="salle" data-p="dubai"><div class="colle-haut"><div class="echoppe" role="img" aria-label="Un donut Dubaï géant posé au milieu d’un salon, devant les tours de Dubaï"><img data-photo="geant" alt="" loading="lazy"><canvas class="film" width="8" height="8"></canvas></div><h2 id="t-dubai">Le Dubaï déborde.</h2></div></div>
   <p>Pâte à pistache et kadaïf croustillant au cœur, chocolat au lait et feuilles d’or dessus.</p>
   <button class="gros" type="button" data-ajoute="dubai">En mettre un dans ma box</button>
   <blockquote>«&nbsp;je conseille de prendre celui au chocolat de Dubaï il était très bon&nbsp;»<small>Jules, juin 2026</small></blockquote>
@@ -91,10 +89,8 @@
 
 <section class="muret" id="muret" aria-labelledby="t-muret">
   <div class="planches" data-p="planches" aria-hidden="true"></div>
-  <div class="mur-scene" data-p="mur"><div class="colle-haut">
-    <h2 id="t-muret">Un événement sans muret de donut’s, <span style="white-space:nowrap">est-ce</span> vraiment un événement réussi&nbsp;?</h2>
-    <div class="stand"><img class="fond" src="m/stand-fond.webp" srcset="m/stand-fond.webp 2048w, m/4k/stand-fond.webp 3840w" sizes="100vw" alt="" loading="lazy" width="1100" height="1292"><div class="panneau-photo" data-muret role="img" aria-label="Muret de donuts à cinq étages"></div><img class="face" src="m/stand-avant.webp" srcset="m/stand-avant.webp 2048w, m/4k/stand-avant.webp 3840w" sizes="100vw" alt="" loading="lazy" width="1260" height="1480"><img class="plateau" src="m/plateau.webp" alt="Plateau de brookies" loading="lazy"><i class="halo"></i></div>
-  </div></div>
+  <h2 id="t-muret">Un événement sans muret de donut’s, <span style="white-space:nowrap">est-ce</span> vraiment un événement réussi&nbsp;?</h2>
+  <div class="mur-scene" data-p="mur"><div class="colle-haut"><div class="echoppe"><img data-photo="stand" alt="" loading="lazy"><i class="pose"></i><div class="panneau-photo" data-muret role="img" aria-label="Muret de donuts à cinq étages"></div></div></div></div>
   <div class="compose">
     <div class="planche" data-planche><p class="panneau" data-panneau></p><div class="etageres" data-etageres></div></div>
     <form data-form-mur>
@@ -122,54 +118,42 @@
 </section>
 
 <section class="sabrina" aria-labelledby="t-sabrina">
-  <div class="maree" data-p="maree" aria-hidden="true"><img src="m/vague-2.webp" srcset="m/vague-2.webp 2048w, m/4k/vague-2.webp 3840w" sizes="100vw" alt="" loading="lazy"><i></i><img src="m/vague-1.webp" srcset="m/vague-1.webp 2048w, m/4k/vague-1.webp 3840w" sizes="100vw" alt="" loading="lazy"><img class="bas" src="m/vague-1.webp" srcset="m/vague-1.webp 2048w, m/4k/vague-1.webp 3840w" sizes="100vw" alt="" loading="lazy"></div>
   <h2 id="t-sabrina">L’accent du Sud, en Haute-Savoie.</h2>
-  <div class="cote" data-p="cote"><i class="astre"></i><img class="nua" src="m/nuage.webp" srcset="m/nuage.webp 2048w, m/4k/nuage.webp 3840w" sizes="100vw" alt="" loading="lazy"><img class="alpes" src="m/monts.webp" srcset="m/monts.webp 2048w, m/4k/monts.webp 3840w" sizes="100vw" alt="" loading="lazy"><img class="flot f3" src="m/vague-2.webp" srcset="m/vague-2.webp 2048w, m/4k/vague-2.webp 3840w" sizes="100vw" alt="" loading="lazy"><canvas class="d3 tient" data-d="main" data-a=".45" width="8" height="8" role="img" aria-label="Le Marseillais, donut bleu et blanc, posé sur une planchette tenue à la main"></canvas><img class="flot f1" src="m/vague-1.webp" srcset="m/vague-1.webp 2048w, m/4k/vague-1.webp 3840w" sizes="100vw" alt="" loading="lazy"><img class="flot f2" src="m/vague-3.webp" srcset="m/vague-3.webp 2048w, m/4k/vague-3.webp 3840w" sizes="100vw" alt="" loading="lazy"></div>
+  <div class="cote" data-p="cote"><div class="echoppe" role="img" aria-label="Le Marseillais, donut bleu, flotte sur la mer devant les calanques"><img data-photo="flotte" alt="" loading="lazy"><video class="film" muted playsinline loop disablepictureinpicture preload="none"></video></div></div>
   <div class="sabrina-texte"><p>Derrière la vitrine, il y a Sabrina, marseillaise. Son donut Le Marseillais porte les couleurs de sa ville.</p>
   <blockquote>«&nbsp;J’ai commencé de zéro. 0 client. Juste une idée, beaucoup de travail, de passion et l’envie de vous faire plaisir.&nbsp;»</blockquote>
   <a href="https://www.instagram.com/p/DdWW8v8oLuS/" target="_blank" rel="noopener">Lire son histoire sur Instagram</a></div>
 </section>
 
 <section class="avis" id="avis" aria-labelledby="t-avis">
-  <div class="yeux" data-p="yeux"><div class="colle-haut"><div class="iris" aria-hidden="true"><canvas class="d3" data-d="framboise" width="8" height="8"></canvas></div><svg aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 100 100"><path/><path/></svg><svg class="cils" aria-hidden="true"></svg>
-    <h2 id="t-avis">Allez-y les yeux fermés.</h2></div></div>
-  <div class="rayon" aria-hidden="true"><i></i></div>
+  <div class="trou" data-p="trou"><div class="colle-haut"><div class="echoppe" aria-hidden="true"><img data-photo="glacage" alt="" loading="lazy"><canvas class="film" width="8" height="8"></canvas><canvas class="film" width="8" height="8"></canvas></div><i aria-hidden="true"></i><h2 id="t-avis">Allez-y les yeux fermés.</h2></div></div>
   <p class="intro">Ils sont plusieurs à l’écrire mot pour mot. Voici leurs avis Google, recopiés tels quels.</p>
   <div class="tringle" aria-hidden="true"></div>
   <div class="mots-clients" data-avis tabindex="0" role="region" aria-label="Avis clients"></div>
 </section>
 
-<div class="obturateur" data-p="obturateur" aria-hidden="true"><div class="colle-haut"><svg preserveAspectRatio="xMidYMid slice" viewBox="-100 -100 200 200"></svg></div></div>
+<div class="fil" data-p="fil" aria-hidden="true"></div>
 
-<section class="insta" id="instagram" data-p="insta" aria-labelledby="t-insta">
+<section class="insta" id="instagram" aria-labelledby="t-insta">
   <div class="coeurs" aria-hidden="true"></div>
   <div class="tete"><h2 id="t-insta">En ce moment sur Instagram</h2><a href="https://www.instagram.com/the_donuts_frenchy/" target="_blank" rel="noopener">@the_donuts_frenchy</a></div>
   <div class="posts" data-posts tabindex="0" role="region" aria-label="Dernières publications"></div>
 </section>
 
 <section class="attend" aria-labelledby="t-attend">
-  <svg class="guirlande" data-p="guirlande" aria-hidden="true"></svg>
+  <div class="guirlande" data-p="guirlande" aria-hidden="true"><div class="echoppe"><img data-photo="guirlande-off" alt="" loading="lazy"><img class="allume" data-photo="guirlande" alt="" loading="lazy"></div></div>
   <div class="photo-neon"><img src="img/p-neon.webp" alt="Box de donuts ouverte sur le comptoir, sous l’enseigne lumineuse de la boutique" loading="lazy" width="1024" height="1365"><i></i></div>
   <div class="etapes-box"><h2 id="t-attend">Votre box vous attend.</h2>
   <ol><li><b>Choisissez vos donuts</b>4, 6 ou 12, sans créer de compte.</li><li><b>Envoyez le message</b>Il s’écrit tout seul, par SMS ou sur Instagram. Attendez la réponse de la boutique.</li><li><b>Venez la chercher</b>175 rue Achille Benoît, à Cluses.</li></ol>
   <button class="gros" type="button" data-ouvrir2>Composer ma box</button></div>
 </section>
 
-<div class="tire" data-p="tire" aria-hidden="true"><i></i><img src="m/auto.webp" srcset="m/auto.webp 2048w, m/4k/auto.webp 3840w" sizes="100vw" alt="" loading="lazy"></div>
-
 <section class="infos" id="infos" aria-labelledby="t-infos">
-  <div class="vallee" data-p="vallee" aria-hidden="true"><img src="m/nuage.webp" srcset="m/nuage.webp 2048w, m/4k/nuage.webp 3840w" sizes="100vw" alt="" loading="lazy"><img src="m/nuage.webp" srcset="m/nuage.webp 2048w, m/4k/nuage.webp 3840w" sizes="100vw" alt="" loading="lazy"><img src="m/monts-rose.webp" srcset="m/monts-rose.webp 2048w, m/4k/monts-rose.webp 3840w" sizes="100vw" alt="" loading="lazy"></div>
-  <div class="plaque">
-    <h2 id="t-infos">On se voit à Cluses.</h2>
-    <p class="etat"><i class="point" data-point></i><span data-statut-long></span></p>
-    <dl>
-      <div><dt>Boutique</dt><dd>175 rue Achille Benoît<br>74300 Cluses</dd></div>
-      <div><dt>Ouverture</dt><dd><table class="heures" data-heures></table></dd></div>
-      <div><dt>Prise de commande</dt><dd>Du lundi au samedi<br>de 9 h à 19 h</dd></div>
-      <div><dt>Téléphone</dt><dd><a href="tel:+33658981242">06 58 98 12 42</a></dd></div>
-    </dl>
-    <div class="boutons"><a class="gros" href="https://www.google.com/maps/dir/?api=1&destination=The+Donut%27s+Frenchy+175+rue+Achille+Beno%C3%AEt+74300+Cluses" target="_blank" rel="noopener">Y aller</a><a class="gros clair" href="tel:+33658981242">Appeler</a></div>
-  </div>
+  <div class="rue" data-p="rue"><div class="echoppe"><img data-photo="rue" alt="" loading="lazy">
+    <a class="plaque-rue" href="https://www.google.com/maps/dir/?api=1&destination=The+Donut%27s+Frenchy+175+rue+Achille+Beno%C3%AEt+74300+Cluses" target="_blank" rel="noopener"><small>74300 Cluses</small>175 rue<br>Achille Benoît</a>
+    <div class="ardoise"><h2 id="t-infos">On se voit à&nbsp;Cluses.</h2><p class="etat"><i class="point" data-point></i><span data-statut-long></span></p><dl class="heures" data-heures></dl><p class="cde">Commandes du lundi au samedi, 9&nbsp;h&nbsp;à&nbsp;19&nbsp;h</p></div>
+  </div></div>
+  <div class="boutons"><a class="gros" href="https://www.google.com/maps/dir/?api=1&destination=The+Donut%27s+Frenchy+175+rue+Achille+Beno%C3%AEt+74300+Cluses" target="_blank" rel="noopener">Y aller</a><a class="gros clair" href="tel:+33658981242"><svg class="combine" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.800c1.400 2.800 3.800 5.100 6.600 6.600l2.200-2.200c.3-.3.7-.4 1-.2 1.100.4 2.300.6 3.600.6.600 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.600 21 3 13.400 3 4c0-.6.4-1 1-1h3.500c.6 0 1 .4 1 1 0 1.200.2 2.400.6 3.600.1.3 0 .7-.2 1z"/></svg>06 58 98 12 42</a></div>
   <div class="questions">
     <h2>Avant de venir</h2>
     <details><summary>Pourquoi la vitrine est parfois vide&nbsp;?</summary><p>Parce que tout est frais. Aucun donut de la veille n’est revendu le lendemain. Quand la boutique ferme, la vitrine est vide.</p></details>
@@ -182,11 +166,12 @@
 </section>
 </main>
 
-<footer><svg class="bouchees" data-p="bouchees" aria-hidden="true"></svg>
-<div class="stand ferme" data-p="ferme" aria-hidden="true"><img class="fond" src="m/stand-fond.webp" srcset="m/stand-fond.webp 2048w, m/4k/stand-fond.webp 3840w" sizes="100vw" alt="" loading="lazy" width="1100" height="1292"><div class="rayons" data-rayons></div><div class="baie"><img class="volet" src="m/volet.webp" srcset="m/volet.webp 2048w, m/4k/volet.webp 3840w" sizes="100vw" alt="" loading="lazy"></div><img class="face" src="m/stand-avant.webp" srcset="m/stand-avant.webp 2048w, m/4k/stand-avant.webp 3840w" sizes="100vw" alt="" loading="lazy" width="1260" height="1480"><i class="halo"></i></div>
+<div class="croque" data-p="croque" aria-hidden="true"><div class="colle-haut"><div class="echoppe"><img data-photo="croque" alt="" loading="lazy"><canvas class="film" width="8" height="8"></canvas></div></div></div>
+<footer>
+<div class="ferme" data-p="ferme" aria-hidden="true"><img data-photo="stand" alt="" loading="lazy"></div>
 <p class="abientot">À bientôt au stand.</p>
 <p>The Donut’s Frenchy, 175 rue Achille Benoît, 74300 Cluses</p>
-<p class="fin">Photos : Instagram de la boutique. Les donuts qui tournent sont ses vraies photos, mises en relief ; les décors autour sont créés pour ce site. Prix du menu d’octobre 2026, à confirmer en boutique. Note Google relevée en avril 2026.</p></footer>
+<p class="fin">Photos : Instagram de la boutique. Les donuts qui tournent sont ses vraies photos, mises en relief ; les décors sont des images créées pour ce site. Prix du menu d’octobre 2026, à confirmer en boutique. Note Google relevée en avril 2026.</p></footer>
 
 <button class="barre" type="button" data-ouvrir><span class="mini" data-mini></span><span data-barre>Composer ma box</span></button>
 
@@ -206,6 +191,7 @@
 <script src="tarifs.js"></script>
 <script src="bords.js"></script><script src="donut3d.js"></script>
 <script src="mondes.js"></script>
+<script src="films.js"></script>
 <script src="app.js"></script>
 <script src="passages.js"></script>
 </body>

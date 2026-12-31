@@ -46,10 +46,16 @@
     let s; if (ferie(ici)) s = 'Jour férié : vérifiez sur Instagram avant de venir'; else if (ouvert) s = `Boutique ouverte jusqu’à ${h(o[1])}`;
     else { let k = 0; if (!(o && t < o[0])) do k++; while (!H[(j + k) % 7]); const n = (j + k) % 7; s = `Boutique fermée, elle rouvre ${k === 0 ? 'aujourd’hui' : k === 1 ? 'demain' : JOURS[n]} à ${h(H[n][0])}`; const d = new Date(ici); d.setDate(d.getDate() + k); if (ferie(d)) s = 'Boutique fermée. Demain est férié : vérifiez sur Instagram'; }
     $('[data-statut-long]').textContent = s;
-    $('[data-heures]').innerHTML = [1, 2, 3, 4, 5, 6, 0].map(d => `<tr class="${d === j ? 'auj' : ''}"><th scope="row">${JOURS[d]}</th><td>${H[d] ? `${h(H[d][0])} à ${h(H[d][1])}` : 'fermé'}</td></tr>`).join(''); }
+    // les jours qui ont les mêmes heures sur une seule ligne, comme sur une ardoise
+    const g = []; for (const d of [1, 2, 3, 4, 5, 6, 0]) { const t = H[d] ? `${h(H[d][0])} à ${h(H[d][1])}` : 'fermé', q = g.find(x => x.t === t); q ? q.d.push(d) : g.push({ t, d: [d] }); }
+    const cap = x => x[0].toUpperCase() + x.slice(1), noms = l => cap(l.map(d => l.length > 2 ? JOURS[d].slice(0, 3) : JOURS[d]).join(l.length > 2 ? ', ' : ' et '));
+    $('[data-heures]').innerHTML = g.sort((a, b) => (a.t === 'fermé') - (b.t === 'fermé')).map(x => `<div class="${x.d.includes(j) ? 'auj' : ''}${x.t === 'fermé' ? ' non' : ''}"><dt>${noms(x.d)}</dt><dd>${x.t}</dd></div>`).join(''); }
 
   /* prix, plats, thèmes */
-  $('[data-tarifs]').innerHTML = [[1, T.piece], ...Object.entries(T.box)].map(([n, p]) => `<li><button type="button" data-n="${n}"><span class="nb">${n}</span><span class="quoi">${n == 1 ? 'donut' : 'donuts'}${n > 1 ? `<small>soit ${euro(Math.round(p / n * 100) / 100)} l’un</small>` : ''}</span><b>${euro(p)}</b></button></li>`).join('');
+  /* chaque prix, avec sa vraie boîte : [photo, forme, donuts posés (x, y), largeur] en % de la photo */
+  const VUES = { 1: 'un donut Simpson sur son papier', 4: 'une box ouverte de 4 donuts', 6: 'une box ouverte de 6 donuts', 12: 'une box ouverte de 12 donuts' };
+  const GOUTS = ['framboise', 'nutella', 'simpson', 'citron', 'kitkat', 'maxi', 'marseillais', 'snickers', 'mordjene', 'shokobon', 'bueno', 'speculoos'];
+  $('[data-tarifs]').innerHTML = [[1, T.piece], ...Object.entries(T.box)].map(([n, p]) => `<li><button type="button" data-n="${n}"><img class="objet" src="${pic(`m/ph/vue${n}.webp`)}" alt="${VUES[n]}, vu de dessus" loading="lazy"><span class="quoi">${n == 1 ? '1 donut' : `Box de ${n}`}<b>${euro(p)}</b><small>${n > 1 ? `soit ${euro(Math.round(p / n * 100) / 100)} l’un` : 'au choix'}</small></span></button></li>`).join('');
   $('[data-plats]').innerHTML = [['gaufre', 'Bubble waffle', '6 €', 'Nappage, topping et 2 boules de glace. En cornet ou à plat.'], ['brookie', 'Brookie', '3,50 €', 'Moitié brownie, moitié cookie.'], ['pancakes', 'Mini pancakes', 'dès 7 €', '15 pour 7 €, 25 pour 10 €. Boisson comprise. Version Dubaï à 9 € et 12 €.'], ['milkshake', 'Milkshake', 'dès 4,50 €', 'Huit goûts, dont le Full Pistache en photo, à 5,50 €.']]
     .map(([i, n, p, d]) => `<figure><img src="${pic(`img/g-${i}.webp`)}" alt="${n} de la boutique" width="720" height="900" loading="lazy"><b class="etiquette">${p}</b><figcaption><h3>${n}</h3><p>${d}</p></figcaption></figure>`).join('');
   $('[data-themes]').innerHTML = [['sirene', 'Sirène'], ['t-montee', 'Pièce montée, 18 ans'], ['t-coeurs', 'Saint-Valentin'], ['t-shower', 'Baby shower'], ['t-halloween', 'Halloween'], ['t-merci', 'Un message, un merci']]
@@ -123,7 +129,7 @@
     ['J’ai pris des donuts au Bueno, aux M&M’s, au Chocobon et à l’El Mordjene, et c’était vraiment excellent !', 'Club Mignardises, mai 2026', 'mms'],
     ['Je ne remets pas des photos, on les as mangés trop vite!', 'Laetitia, novembre 2025', 'bueno', 1],
     ['Jamais déçue, elle s’est s’adapter à toutes mes demandes. Et sa joie de vivre à la marseillaise me fait revenir à chaque fois', 'Mélissa, juin 2026'],
-  ].map(([t, q, d, f]) => `<figure class="${f ? 'fort ' : ''}${d ? 'avec' : ''}"><blockquote>${esc(t)}</blockquote><figcaption>${q}</figcaption>${d ? d3(d) : ''}</figure>`).join('');
+  ].map(([t, q, d, f]) => `<figure class="${f ? 'fort ' : ''}${d ? 'avec' : ''}"><p class="entete" aria-hidden="true">The Donut’s Frenchy<br>Avis Google</p><blockquote>${esc(t)}</blockquote><figcaption>${q}</figcaption>${d ? d3(d) : ''}</figure>`).join('');
 
   /* ses dernières publications */
   $('[data-posts]').innerHTML = [
@@ -141,45 +147,39 @@
   $('[data-etapes]').onclick = e => { const b = e.target.closest('button'); if (b) ajoute(b.dataset.k); };
   $('[data-rail]').innerHTML = '<i></i>'.repeat(N + 1);
   const etapes = $$('[data-etape]'), mots = $$('[data-mots] span'), points = $$('[data-rail] i');
-  Mondes.monte($('[data-mondes]'), $('[data-devant]'));
+  Mondes.monte($('[data-mondes]'));
   /* les vrais donuts posés sur les étagères du stand, à l'ouverture et tout en bas */
-  $$('[data-rayons]').forEach(z => z.innerHTML = [[42.6, 11.5, ['citron', 'maxi', 'simpson', 'mordjene']], [55.9, 13, ['nutella', 'framboise', 'country', 'marseillais']], [70.6, 16, ['simpson', 'snickers', 'citron', 'framboise']]].map(([y, w, l], j) => l.map((k, i) => d3(k, `style="left:${15 + (i + .5) * 17.5}%;top:${y}%;width:${w}%;--i:${j * 4 + i}"`)).join('')).join(''));
+  $$('[data-rayons]').forEach(z => z.innerHTML = ['citron', 'nutella', 'simpson', 'maxi', 'framboise'].map((k, i) => d3(k, `style="--i:${i}"`)).join(''));
   { const l = AMB.melange[1]; $('[data-muret]').innerHTML = Array.from({ length: 5 }, (_, y) => `<div class="etage" style="--n:8">${Array.from({ length: 8 }, (_, x) => d3(l[(x * 4 + y * 2) % 9])).join('')}</div>`).join(''); }
-  let lent = .016, allege = 0, D = null, st = null, dim = null, pos = 0, rx = 0, ry = 0, vx = 0, tx = 0, ty = 0, tire = null, tour = 0, entree = 0, t0 = 0;
-  const cible = () => clamp((scrollY - voyage.offsetTop) / (voyage.offsetHeight - innerHeight)) * N;
+  let lent = .016, allege = 0, D = null, st = null, dim = null, pos = 0, rx = 0, ry = 0, vx = 0, tx = 0, ty = 0, tire = null, tour = 0, t0 = 0;
+  const defil = $('.defile'), cible = () => clamp((scrollY - voyage.offsetTop) / (voyage.offsetHeight - scn.clientHeight - Math.max(0, defil.offsetHeight - scn.clientHeight))) * N; // la fin du voyage reste en place sous le défilé
   function decor(p, t) {
     Mondes.decor(p, t);
     etapes.forEach((e, j) => { const o = clamp(1.6 - Math.abs(p - j) * 4.4); e.style.opacity = o; e.style.visibility = o ? 'visible' : 'hidden'; });
     mots.forEach((m, j) => { const d = p - (j + 1); m.style.opacity = clamp(1.7 - Math.abs(d) * 3); m.style.transform = `translate3d(${-d * 60}%,0,0)`; });
     points.forEach((x, j) => x.classList.toggle('ici', Math.round(p) === j));
   }
-  /* ouverture : le stand s'allume, le rideau monte, les donuts arrivent, on entre */
-  const racine = document.documentElement, entr = $('[data-entree]'), etal = entr.querySelector('.stand'), face = etal.querySelector('.face'), rideau = etal.querySelector('.volet'), halo = etal.querySelector('.halo');
-  let intro = racine.classList.contains('ouvre'), it = -1; const debut = performance.now(), DUREE = 3700;
-  const finIntro = () => { if (!intro) return; intro = false; if (it < 0) entree = 0; try { sessionStorage.vu = 1; } catch {} racine.classList.replace('ouvre', 'arrive'); entr.remove(); $('[data-passer]').remove(); };
-  if (!intro) { entr.remove(); $('[data-passer]').remove(); } else { $('[data-passer]').onclick = finIntro; setTimeout(() => { if (it < 0) finIntro(); }, 9000);
-    Promise.all([...entr.querySelectorAll('img')].map(i => i.decode?.().catch(() => {}))).then(() => { if (!intro) return; it = performance.now(); racine.classList.add('leve'); }); }
-  const palier = (k, a, b) => doux(clamp((k - a) / (b - a)));
-  function ouverture(now) {
-    if (it < 0) return; const t = (now - it) / 1000;
-    // l'enseigne : deux ratés puis la lumière
-    halo.style.opacity = t < .55 ? 0 : t < .62 ? .9 : t < .72 ? .1 : t < .8 ? .8 : t < .9 ? .25 : 1;
-    const l = palier(t, .95, 1.95); rideau.style.transform = `translate3d(0,${-l * 101 + (l > 0 && l < 1 ? Math.sin(t * 60) * .25 : 0)}%,0)`;
-    const g = clamp((t - 2.45) / 1.2), z = 1 + Math.pow(g, 2.6) * 5.2; etal.style.transform = `translate3d(0,${(1 - palier(t, 0, .5)) * 7}%,0) scale(${z})`; face.style.transform = `scale(${1 + Math.pow(g, 1.7) * .9})`; entr.style.opacity = clamp((1 - g) / .22);
-    if (now - it >= DUREE) finIntro();
+  /* ouverture : on marche jusqu'au stand, on entre. La dernière image du film EST la photo de l'accueil, même cadrage :
+     on retire le film sans fondu ni mouvement, puis le titre se pose dessus */
+  const ENTREE_4K = false; // à passer à true quand v2/f/entree[-tel]-4k.mp4 existent (outils/mac/entree_web.py 4k)
+  const racine = document.documentElement, entr = $('[data-entree]'), film = entr.querySelector('video');
+  let intro = racine.classList.contains('ouvre'), it = -1, fin = 0;
+  const finIntro = () => { if (!intro) return; intro = false; try { sessionStorage.vu = 1; } catch {} racine.classList.replace('ouvre', 'arrive'); film.pause(); const range = () => { film.removeAttribute('src'); entr.remove(); }; fin && it >= 0 ? setTimeout(range, 620) : range(); $('[data-passer]').remove(); };
+  const partir = () => { if (!intro || fin) return; fin = performance.now(); if (it < 0) return finIntro(); /* la photo est prête dessous avant d'enlever le film */ const p = $('.m0 img'); (p.decode ? p.decode() : Promise.resolve()).catch(() => {}).then(() => requestAnimationFrame(finIntro)); };
+  if (!intro) { film.remove(); entr.remove(); $('[data-passer]').remove(); } else {
+    $('[data-passer]').onclick = finIntro; film.muted = true; film.src = Films.url(`f/${Films.nom('entree')}${ENTREE_4K && Films.grand() ? '-4k' : ''}.mp4`);
+    film.addEventListener('playing', () => { it = performance.now(); film.classList.add('pret'); }, { once: true });
+    // si la vidéo ne part pas (économie d'énergie, réseau lent), on n'attend pas : fondu vers l'accueil
+    film.play().catch(partir); setTimeout(() => { if (it < 0) partir(); }, 5000); setTimeout(partir, 8000); film.addEventListener('ended', partir); film.addEventListener('error', partir);
   }
   function image(now) {
     requestAnimationFrame(image); const r = voyage.getBoundingClientRect(); if (r.bottom < 0 || document.hidden) return;
     const dt = Math.min(.05, (now - t0) / 1000 || .016); t0 = now; if (D && D.n[N - 1] && !intro) { lent = lent * .96 + dt * .04; if (lent > .024 && allege < 2) { allege++; lent = .016; dim = st.taille(allege); } } const c = cible(); pos = calme ? c : lerp(pos, c, 1 - Math.exp(-dt * 9)); decor(pos, calme ? 3 : now / 1000);
-    if (intro) ouverture(now); if (!D) return; entree = intro && (it < 0 || now - it < 3150) ? 0 : Math.min(1, entree + dt / 1.1); const e = calme ? 1 : 1 - Math.pow(1 - entree, 4), t = calme ? 0 : now / 1000;
+    if (!D) return; const t = calme ? 0 : now / 1000;
     if (!tire) { vx *= Math.exp(-dt * 2.4); tour += vx * dt; const ret = Math.round(tour / (2 * Math.PI)) * 2 * Math.PI; if (Math.abs(vx) < 1.2) tour = lerp(tour, ret, 1 - Math.exp(-dt * 3)); }
     rx = lerp(rx, tx, .07); ry = lerp(ry, ty, .07);
     const { vw, vh } = dim, large = vw > vh, R = large ? vh * .33 : Math.min(vw * .43, vh * .195);
     const place = (o, x, y, s, a, b, g) => { o.visible = Math.abs(x) < vw / 2 + s * 1.6 && Math.abs(y) < vh / 2 + s * 1.6; o.position.set(x, y, s < R * .7 ? -1.2 : 0); o.scale.setScalar(s); o.rotation.set(a, b, g); o.om.visible = o.visible; o.om.rotation.z = g; o.om.position.set(x + s * .1, y - s * .26, -s * .9); o.om.scale.setScalar(s); };
-    // accueil : le Bueno et sa barre, le Dubaï, le Framboise
-    const H = large ? [[.23, .02, 1.12, .2], [.40, .34, .6, -.5], [.03, -.35, .52, .6]] : [[.07, -.058, .9, .2], [-.4, -.2, .36, -.5], [.45, .1, .4, .6]];
-    H.forEach(([x, y, s, g], j) => { const o = D.h[j], f = pos, w = Math.sin(t * .9 + j * 2) * .05; if (!o) return;
-      place(o, vw * x + f * vw * (.5 + j * .35) * (j === 1 && !large ? -1 : 1), vh * (y + w * .25) + f * vh * (.9 + j * .3) + (1 - e) * vh * (1 + j * .3), R * s, rx * .8 + w * 1.5, .1 * (j % 2 ? -1 : 1) + ry * .8 + w, g * .45 - (j ? 0 : tour) - f * 2.6 + (1 - e) * 2.2); if (intro && !entree) o.visible = o.om.visible = false; });
     D.n.forEach((o, j) => { if (!o) return; const d = pos - (j + 1), s = Math.sign(d) * Math.pow(Math.abs(d), 1.25);
       place(o, large ? vw * .235 - s * vw * .95 : -s * vw * 1.25, vh * (large ? 0 : .015) + Math.abs(s) * vh * .12 * (d > 0 ? 1 : -1), R * 1.06, rx + Math.sin(t * .8) * .07, .16 * Math.sin(t * .55) + ry + clamp(s * .5 + .3, 0, .6) - .3 + (Math.abs(d) < .5 ? tour : 0), s * 3.1); });
     st.r.render(st.s, st.cam);
@@ -187,10 +187,9 @@
   (async () => {
     requestAnimationFrame(image);
     try { st = await window.Donut3D.scene($('[data-canvas]')); } catch { document.documentElement.classList.add('no3d'); return; }
-    const o = () => { dim = st.taille(allege); }; o(); addEventListener('resize', o); D = { h: [], n: [] };
-    const besoin = l => { const { vw, vh, h } = dim, R = vw > vh ? vh * .33 : Math.min(vw * .43, vh * .195); return R * 2.12 / vh * h * Math.min(devicePixelRatio || 1, 3) * (l === D.h && !(vw > vh) ? .9 : 1); };
-    const met = (l, i, k) => window.Donut3D.donut(k, besoin(l)).then(g => { st.s.add(g, g.om); g.position.z = 40; g.updateMatrixWorld(); st.r.render(st.s, st.cam); /* envoyé à la carte graphique avant d'être vu */ g.visible = g.om.visible = false; l[i] = g; });
-    await Promise.all(['bueno', 'dubai', 'framboise'].map((k, i) => met(D.h, i, k))); entree = 0; st.r.compile(st.s, st.cam);
+    const o = () => { dim = st.taille(allege); }; o(); addEventListener('resize', o); D = { n: [] };
+    const besoin = () => { const { vw, vh, h } = dim, R = vw > vh ? vh * .33 : Math.min(vw * .43, vh * .195); return R * 2.12 / vh * h * Math.min(devicePixelRatio || 1, 3); };
+    const met = (l, i, k) => window.Donut3D.donut(k, besoin()).then(g => { st.s.add(g, g.om); g.position.z = 40; g.updateMatrixWorld(); st.r.render(st.s, st.cam); /* envoyé à la carte graphique avant d'être vu */ g.visible = g.om.visible = false; l[i] = g; });
     for (const [i, n] of STARS.entries()) await met(D.n, i, n[0]);
     // le doigt fait tourner, la souris penche
     scn.addEventListener('pointerdown', e => { if (e.target.closest('button,a')) return; tire = { x: e.clientX, t: performance.now() }; });
