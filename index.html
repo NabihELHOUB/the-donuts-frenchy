@@ -26,7 +26,7 @@
     <div class="mots" aria-hidden="true" data-mots></div>
     <canvas data-canvas aria-hidden="true"></canvas>
     <div class="mondes devant" aria-hidden="true" data-devant></div>
-    <div class="entree" data-entree aria-hidden="true"><img class="ciel-n a" src="m/nuage.webp" alt=""><img class="ciel-n b" src="m/nuage.webp" alt=""><img class="ciel-m" src="m/monts-rose.webp" alt=""><i class="sol"></i><div class="stand" data-stand><img class="fond" src="m/stand-fond.webp" alt="" width="1100" height="1292"><div class="rayons" data-rayons></div><div class="baie"><img class="volet" src="m/volet.webp" alt=""></div><img class="face" src="m/stand-avant.webp" alt="" width="1260" height="1480"><i class="halo"></i></div></div>
+    <div class="entree" data-entree aria-hidden="true"><img class="ciel-n a" src="m/nuage.webp" srcset="m/nuage.webp 2048w, m/4k/nuage.webp 3840w" sizes="100vw" alt=""><img class="ciel-n b" src="m/nuage.webp" srcset="m/nuage.webp 2048w, m/4k/nuage.webp 3840w" sizes="100vw" alt=""><img class="ciel-m" src="m/monts-rose.webp" srcset="m/monts-rose.webp 2048w, m/4k/monts-rose.webp 3840w" sizes="100vw" alt=""><i class="sol"></i><div class="stand" data-stand><img class="fond" src="m/stand-fond.webp" srcset="m/stand-fond.webp 2048w, m/4k/stand-fond.webp 3840w" sizes="100vw" alt="" width="1100" height="1292"><div class="rayons" data-rayons></div><div class="baie"><img class="volet" src="m/volet.webp" srcset="m/volet.webp 2048w, m/4k/volet.webp 3840w" sizes="100vw" alt=""></div><img class="face" src="m/stand-avant.webp" srcset="m/stand-avant.webp 2048w, m/4k/stand-avant.webp 3840w" sizes="100vw" alt="" width="1260" height="1480"><i class="halo"></i></div></div>
     <button class="passer" type="button" data-passer>Passer</button>
     <div class="etape accueil" data-etape>
       <h1>C’est un<br>nuage en<br>bouche.</h1>
@@ -52,7 +52,7 @@
 
 <section class="prix-s" id="prix" aria-labelledby="t-prix">
   <svg class="coulis" data-p="coulis" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1000 400"><path class="corps"/><path class="reflet"/></svg>
-  <div class="kiosque"><img class="toit" src="m/auvent.webp" alt="" width="1500" height="275" loading="lazy">
+  <div class="kiosque"><img class="toit" src="m/auvent.webp" srcset="m/auvent.webp 2048w, m/4k/auvent.webp 3840w" sizes="100vw" alt="" width="1500" height="275" loading="lazy">
   <div class="cadre" data-ampoules>
     <h2 id="t-prix">Les prix</h2>
     <ul data-tarifs></ul>
@@ -70,7 +70,7 @@
       <dl class="liste"><div><dt>1 mini</dt><dd>1,50 €</dd></div><div><dt>Boîte de 4</dt><dd>5,50 €</dd></div><div><dt>Boîte de 6</dt><dd>8 €</dd></div><div><dt>Boîte de 12</dt><dd>15 €</dd></div><div><dt>Boîte de 20</dt><dd>24 €</dd></div></dl></details>
     <p class="releve">Menu de la boutique, <span data-releve></span></p>
   </div>
-  <div class="tablette" aria-hidden="true"><img src="img/c-simpson.webp" alt="" loading="lazy"><img src="img/c-citron.webp" alt="" loading="lazy"><img src="img/c-maxi.webp" alt="" loading="lazy"><img src="img/c-framboise.webp" alt="" loading="lazy"><img class="bois" src="m/etagere.webp" alt="" loading="lazy"></div></div>
+  <div class="tablette" aria-hidden="true"><canvas class="d3" data-d="simpson" width="8" height="8"></canvas><canvas class="d3" data-d="citron" width="8" height="8"></canvas><canvas class="d3" data-d="maxi" width="8" height="8"></canvas><canvas class="d3" data-d="framboise" width="8" height="8"></canvas><img class="bois" src="m/etagere.webp" srcset="m/etagere.webp 2048w, m/4k/etagere.webp 3840w" sizes="100vw" alt="" loading="lazy"></div></div>
 </section>
 
 <section class="place" aria-labelledby="t-place">
@@ -83,7 +83,7 @@
 <section class="dubai" aria-labelledby="t-dubai">
   <div class="or" data-p="or" aria-hidden="true"></div>
   <h2 id="t-dubai">Le Dubaï déborde.</h2>
-  <div class="dubai-scene" data-p="dubai"><svg class="creme" viewBox="-100 -40 200 80" aria-hidden="true"><path/></svg><img class="gros-donut" src="m/dubai.webp" alt="Donut Dubaï : chocolat, feuilles d’or et crème pistache qui déborde" loading="lazy" width="631" height="463"><div class="paillettes" aria-hidden="true"></div></div>
+  <div class="dubai-scene" data-p="dubai"><svg class="creme" viewBox="-100 -40 200 80" aria-hidden="true"><path/></svg><canvas class="d3 gros-donut" data-d="gros" width="8" height="8" role="img" aria-label="Donut Dubaï : chocolat, feuilles d’or et crème pistache qui déborde"></canvas><div class="paillettes" aria-hidden="true"></div></div>
   <p>Pâte à pistache et kadaïf croustillant au cœur, chocolat au lait et feuilles d’or dessus.</p>
   <button class="gros" type="button" data-ajoute="dubai">En mettre un dans ma box</button>
   <blockquote>«&nbsp;je conseille de prendre celui au chocolat de Dubaï il était très bon&nbsp;»<small>Jules, juin 2026</small></blockquote>
@@ -93,7 +93,7 @@
   <div class="planches" data-p="planches" aria-hidden="true"></div>
   <div class="mur-scene" data-p="mur"><div class="colle-haut">
     <h2 id="t-muret">Un événement sans muret de donut’s, <span style="white-space:nowrap">est-ce</span> vraiment un événement réussi&nbsp;?</h2>
-    <div class="stand"><img class="fond" src="m/stand-fond.webp" alt="" loading="lazy" width="1100" height="1292"><img class="panneau-photo" src="m/panneau.webp" alt="Muret de donuts à six étages réalisé par la boutique pour un mariage" loading="lazy"><img class="face" src="m/stand-avant.webp" alt="" loading="lazy" width="1260" height="1480"><img class="plateau" src="m/plateau.webp" alt="Plateau de brookies" loading="lazy"><i class="halo"></i></div>
+    <div class="stand"><img class="fond" src="m/stand-fond.webp" srcset="m/stand-fond.webp 2048w, m/4k/stand-fond.webp 3840w" sizes="100vw" alt="" loading="lazy" width="1100" height="1292"><div class="panneau-photo" data-muret role="img" aria-label="Muret de donuts à cinq étages"></div><img class="face" src="m/stand-avant.webp" srcset="m/stand-avant.webp 2048w, m/4k/stand-avant.webp 3840w" sizes="100vw" alt="" loading="lazy" width="1260" height="1480"><img class="plateau" src="m/plateau.webp" alt="Plateau de brookies" loading="lazy"><i class="halo"></i></div>
   </div></div>
   <div class="compose">
     <div class="planche" data-planche><p class="panneau" data-panneau></p><div class="etageres" data-etageres></div></div>
@@ -122,16 +122,16 @@
 </section>
 
 <section class="sabrina" aria-labelledby="t-sabrina">
-  <div class="maree" data-p="maree" aria-hidden="true"><img src="m/vague-2.webp" alt="" loading="lazy"><i></i><img src="m/vague-1.webp" alt="" loading="lazy"><img class="bas" src="m/vague-1.webp" alt="" loading="lazy"></div>
+  <div class="maree" data-p="maree" aria-hidden="true"><img src="m/vague-2.webp" srcset="m/vague-2.webp 2048w, m/4k/vague-2.webp 3840w" sizes="100vw" alt="" loading="lazy"><i></i><img src="m/vague-1.webp" srcset="m/vague-1.webp 2048w, m/4k/vague-1.webp 3840w" sizes="100vw" alt="" loading="lazy"><img class="bas" src="m/vague-1.webp" srcset="m/vague-1.webp 2048w, m/4k/vague-1.webp 3840w" sizes="100vw" alt="" loading="lazy"></div>
   <h2 id="t-sabrina">L’accent du Sud, en Haute-Savoie.</h2>
-  <div class="cote" data-p="cote"><i class="astre"></i><img class="nua" src="m/nuage.webp" alt="" loading="lazy"><img class="alpes" src="m/monts.webp" alt="" loading="lazy"><img class="flot f3" src="m/vague-2.webp" alt="" loading="lazy"><img class="tient" src="m/main.webp" alt="Le Marseillais, donut bleu et blanc, posé sur une planchette tenue à la main" loading="lazy" width="762" height="629"><img class="flot f1" src="m/vague-1.webp" alt="" loading="lazy"><img class="flot f2" src="m/vague-3.webp" alt="" loading="lazy"></div>
+  <div class="cote" data-p="cote"><i class="astre"></i><img class="nua" src="m/nuage.webp" srcset="m/nuage.webp 2048w, m/4k/nuage.webp 3840w" sizes="100vw" alt="" loading="lazy"><img class="alpes" src="m/monts.webp" srcset="m/monts.webp 2048w, m/4k/monts.webp 3840w" sizes="100vw" alt="" loading="lazy"><img class="flot f3" src="m/vague-2.webp" srcset="m/vague-2.webp 2048w, m/4k/vague-2.webp 3840w" sizes="100vw" alt="" loading="lazy"><canvas class="d3 tient" data-d="main" data-a=".45" width="8" height="8" role="img" aria-label="Le Marseillais, donut bleu et blanc, posé sur une planchette tenue à la main"></canvas><img class="flot f1" src="m/vague-1.webp" srcset="m/vague-1.webp 2048w, m/4k/vague-1.webp 3840w" sizes="100vw" alt="" loading="lazy"><img class="flot f2" src="m/vague-3.webp" srcset="m/vague-3.webp 2048w, m/4k/vague-3.webp 3840w" sizes="100vw" alt="" loading="lazy"></div>
   <div class="sabrina-texte"><p>Derrière la vitrine, il y a Sabrina, marseillaise. Son donut Le Marseillais porte les couleurs de sa ville.</p>
   <blockquote>«&nbsp;J’ai commencé de zéro. 0 client. Juste une idée, beaucoup de travail, de passion et l’envie de vous faire plaisir.&nbsp;»</blockquote>
   <a href="https://www.instagram.com/p/DdWW8v8oLuS/" target="_blank" rel="noopener">Lire son histoire sur Instagram</a></div>
 </section>
 
 <section class="avis" id="avis" aria-labelledby="t-avis">
-  <div class="yeux" data-p="yeux"><div class="colle-haut"><div class="iris" aria-hidden="true"><img src="img/c-framboise.webp" alt="" loading="lazy"></div><svg aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 100 100"><path/><path/></svg><svg class="cils" aria-hidden="true"></svg>
+  <div class="yeux" data-p="yeux"><div class="colle-haut"><div class="iris" aria-hidden="true"><canvas class="d3" data-d="framboise" width="8" height="8"></canvas></div><svg aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 100 100"><path/><path/></svg><svg class="cils" aria-hidden="true"></svg>
     <h2 id="t-avis">Allez-y les yeux fermés.</h2></div></div>
   <div class="rayon" aria-hidden="true"><i></i></div>
   <p class="intro">Ils sont plusieurs à l’écrire mot pour mot. Voici leurs avis Google, recopiés tels quels.</p>
@@ -155,10 +155,10 @@
   <button class="gros" type="button" data-ouvrir2>Composer ma box</button></div>
 </section>
 
-<div class="tire" data-p="tire" aria-hidden="true"><i></i><img src="m/auto.webp" alt="" loading="lazy"></div>
+<div class="tire" data-p="tire" aria-hidden="true"><i></i><img src="m/auto.webp" srcset="m/auto.webp 2048w, m/4k/auto.webp 3840w" sizes="100vw" alt="" loading="lazy"></div>
 
 <section class="infos" id="infos" aria-labelledby="t-infos">
-  <div class="vallee" data-p="vallee" aria-hidden="true"><img src="m/nuage.webp" alt="" loading="lazy"><img src="m/nuage.webp" alt="" loading="lazy"><img src="m/monts-rose.webp" alt="" loading="lazy"></div>
+  <div class="vallee" data-p="vallee" aria-hidden="true"><img src="m/nuage.webp" srcset="m/nuage.webp 2048w, m/4k/nuage.webp 3840w" sizes="100vw" alt="" loading="lazy"><img src="m/nuage.webp" srcset="m/nuage.webp 2048w, m/4k/nuage.webp 3840w" sizes="100vw" alt="" loading="lazy"><img src="m/monts-rose.webp" srcset="m/monts-rose.webp 2048w, m/4k/monts-rose.webp 3840w" sizes="100vw" alt="" loading="lazy"></div>
   <div class="plaque">
     <h2 id="t-infos">On se voit à Cluses.</h2>
     <p class="etat"><i class="point" data-point></i><span data-statut-long></span></p>
@@ -183,7 +183,7 @@
 </main>
 
 <footer><svg class="bouchees" data-p="bouchees" aria-hidden="true"></svg>
-<div class="stand ferme" data-p="ferme" aria-hidden="true"><img class="fond" src="m/stand-fond.webp" alt="" loading="lazy" width="1100" height="1292"><div class="rayons" data-rayons></div><div class="baie"><img class="volet" src="m/volet.webp" alt="" loading="lazy"></div><img class="face" src="m/stand-avant.webp" alt="" loading="lazy" width="1260" height="1480"><i class="halo"></i></div>
+<div class="stand ferme" data-p="ferme" aria-hidden="true"><img class="fond" src="m/stand-fond.webp" srcset="m/stand-fond.webp 2048w, m/4k/stand-fond.webp 3840w" sizes="100vw" alt="" loading="lazy" width="1100" height="1292"><div class="rayons" data-rayons></div><div class="baie"><img class="volet" src="m/volet.webp" srcset="m/volet.webp 2048w, m/4k/volet.webp 3840w" sizes="100vw" alt="" loading="lazy"></div><img class="face" src="m/stand-avant.webp" srcset="m/stand-avant.webp 2048w, m/4k/stand-avant.webp 3840w" sizes="100vw" alt="" loading="lazy" width="1260" height="1480"><i class="halo"></i></div>
 <p class="abientot">À bientôt au stand.</p>
 <p>The Donut’s Frenchy, 175 rue Achille Benoît, 74300 Cluses</p>
 <p class="fin">Photos : Instagram de la boutique. Les donuts qui tournent sont ses vraies photos, mises en relief ; les décors autour sont créés pour ce site. Prix du menu d’octobre 2026, à confirmer en boutique. Note Google relevée en avril 2026.</p></footer>
@@ -204,7 +204,7 @@
 </dialog>
 <script src="three.min.js"></script>
 <script src="tarifs.js"></script>
-<script src="donut3d.js"></script>
+<script src="bords.js"></script><script src="donut3d.js"></script>
 <script src="mondes.js"></script>
 <script src="app.js"></script>
 <script src="passages.js"></script>

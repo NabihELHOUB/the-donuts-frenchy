@@ -2,7 +2,7 @@
    Chaque passage lit k, de 0 (il entre par le bas de l'écran) à 1 (il est passé). */
 (() => {
   const { pic, par, calme } = window.Site, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), doux = k => k * k * (3 - 2 * k), S = Math.sin, C = Math.cos;
-  const alea = g => () => (g = (g * 16807) % 2147483647) / 2147483647, don = k => pic(par[k].i), p = n => $(`[data-p="${n}"]`), etroit = () => innerWidth < 700;
+  const alea = g => () => (g = (g * 16807) % 2147483647) / 2147483647, p = n => $(`[data-p="${n}"]`), etroit = () => innerWidth < 700;
   const entre = (el, a = 1, b = 0) => { const r = el.getBoundingClientRect(); return clamp((innerHeight * a - r.top) / (innerHeight * (a - b) || 1)); }; // haut du bloc : de a à b de l'écran
   const colle = el => { const r = el.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); }; // bloc collant
   const P = {}, DESSUS = ['framboise', 'simpson', 'maxi', 'citron', 'nutella', 'kitkat', 'mordjene', 'snickers', 'shokobon', 'country'];
@@ -10,9 +10,9 @@
   // 1. Le défilé : les donuts passent de droite à gauche et tirent le beige derrière eux
   { const el = p('defile'), z = el.querySelector('.rangs'), tete = el.firstElementChild, r = alea(7), N = 5, M = 6, l = [], noms = [...DESSUS, 'marseillais'], pleins = ['nutella', 'country', 'snickers', 'shokobon', 'snickers']; tete.querySelector('.beige').remove();
     const bandes = Array.from({ length: N }, (_, y) => { const b = document.createElement('i'); b.className = 'beige'; b.style.top = `calc(${y * 100 / N}% - 1px)`; b.style.height = `calc(${100 / N}% + 2px)`; tete.prepend(b); return b; });
-    for (let y = 0; y < N; y++) for (let x = 0; x < M; x++) { const i = new Image(); i.src = don(x === 3 ? pleins[y] : noms[(y * 4 + x * 3) % noms.length]); i.alt = ''; z.append(i); l.push({ i, y, x, s: x === 3 ? 1.16 : .96 + r() * .16 }); }
+    for (let y = 0; y < N; y++) for (let x = 0; x < M; x++) { const i = window.Donut3D.el(x === 3 ? pleins[y] : noms[(y * 4 + x * 3) % noms.length]); z.append(i); l.push({ i, y, x, s: x === 3 ? 1.16 : .96 + r() * .16 }); }
     P.defile = () => { const k = colle(el), W = innerWidth, H = tete.clientHeight, h = H / N * 1.1, L = M * h * .92, x0 = W + h * .3 - k * (W + L + h * .9);
-      for (const o of l) { const X = x0 + o.x * h * .92 + (o.y % 2) * h * .4, s = h * o.s; if (o.w !== s) { o.w = s; o.i.style.width = s + 'px'; } if (o.x === 3) bandes[o.y].style.transform = `translate3d(${clamp(X + s / 2, 0, W)}px,0,0)`; const vu = X > -s && X < W; o.i.style.visibility = vu ? 'visible' : 'hidden'; if (vu) o.i.style.transform = `translate3d(${X}px,${(o.y + .5) * H / N - s / 2}px,0) rotate(${(X / s) * 114.6}deg)`; } }; }
+      for (const o of l) { const X = x0 + o.x * h * .92 + (o.y % 2) * h * .4, s = h * o.s; if (o.w !== s) { o.w = s; o.i.style.width = s * 1.1 + 'px'; } if (o.x === 3) bandes[o.y].style.transform = `translate3d(${clamp(X + s / 2, 0, W)}px,0,0)`; const vu = X > -s * 1.1 && X < W + s * .1; o.i.style.visibility = vu ? 'visible' : 'hidden'; if (vu) o.i.style.transform = `translate3d(${X - s * .05}px,${(o.y + .5) * H / N - s * .55}px,0) rotate(${(X / s) * 114.6}deg)`; } }; }
 
   // la carte : des vermicelles qui flottent, s'écartent du doigt et jaillissent quand on choisit
   { const c = $('[data-verm]'), sec = $('.carte'), x = c.getContext('2d'), r = alea(11), T = ['#e8546f', '#ffcf1f', '#63c5c1', '#8fc6ee', '#7a3f1f', '#f7a8b8'], V = []; let W, H, d, vu = false, y0 = scrollY, px = -999, py = -999;
@@ -43,7 +43,7 @@
     P.dubai = t => { const k = entre(el, 1, -.25), q = doux(clamp((k - .12) / .55)); let d = ''; for (let i = 0; i <= 60; i++) { const a = i / 60 * 6.2832, w = 1 + .10 * S(a * 5 + 1) + .06 * S(a * 8 + 2) + .015 * S(a * 3 + t); d += `${i ? 'L' : 'M'}${(C(a) * 88 * w * (.3 + .7 * q)).toFixed(1)},${(S(a) * 30 * w * (.3 + .7 * q)).toFixed(1)} `; } c.setAttribute('d', d + 'Z'); g.style.transform = `translate3d(0,${(1 - q) * -26 + S(t * 1.2) * .7}%,0) rotate(${(1 - q) * -13}deg) scale(${.86 + q * .14})`; for (const [e, f, v] of l) e.style.transform = `translate3d(0,${(k - .5) * -170 * v + S(t * v + f) * 10}px,0) rotate(${f * 60 + t * 14 * v}deg) rotateY(${t * 60 * v + f * 50}deg)`; }; }
 
   // 5. Les étagères glissent l'une après l'autre, avec leurs donuts
-  { const el = p('planches'), n = 4; el.innerHTML = Array.from({ length: n }, (_, y) => `<div>${Array.from({ length: etroit() ? 5 : 11 }, (_, x) => `<img src="${don(DESSUS[(x * 3 + y * 2) % 10])}" alt="" loading="lazy">`).join('')}<img class="bois" src="${pic('m/etagere.webp')}" alt="" loading="lazy"></div>`).join(''); const l = [...el.children];
+  { const el = p('planches'), n = 4; el.innerHTML = Array.from({ length: n }, (_, y) => `<div>${Array.from({ length: etroit() ? 5 : 11 }, (_, x) => window.Donut3D.html(DESSUS[(x * 3 + y * 2) % 10])).join('')}<img class="bois" src="${pic('m/etagere.webp')}" alt="" loading="lazy"></div>`).join(''); const l = [...el.children];
     P.planches = () => { const k = entre(el, 1, .02); l.forEach((e, i) => { const q = 1 - Math.pow(1 - clamp((k - i * .15) / .42), 3); e.style.transform = `translate3d(${(i % 2 ? 1 : -1) * (1 - q) * 104}%,0,0)`; }); }; }
 
   // le muret dans le stand : on s'approche, chaque plan à sa vitesse
@@ -53,11 +53,11 @@
   // 6. Le couvercle de la box s'ouvre
   { const el = p('couvercle'), c = el.firstElementChild; P.couvercle = () => { const k = doux(entre(el, .8, .02)); c.style.transform = `rotateX(${k * 112}deg)`; c.style.filter = `brightness(${1 - S(k * 3.1) * .22})`; }; }
   // de vrais donuts, vus de dessus, posés un peu partout
-  { const el = p('poses'), r = alea(3), E = etroit() ? [[88, 3, 34], [4, 13.5, 30], [97, 22, 26], [3, 90, 36], [58, 97, 30], [97, 83, 34], [44, 2, 20]] : [[6, 12, 15], [90, 9, 17], [72, 22, 9], [97, 46, 12], [2, 48, 13], [93, 88, 16], [68, 95, 12], [36, 94, 10], [6, 90, 15], [50, 6, 9], [30, 15, 7]], l = E.map(([x, y, w], i) => { const e = new Image(); e.src = don(DESSUS[(i * 3) % 10]); e.alt = ''; e.loading = 'lazy'; e.style.cssText = `left:${x}%;top:${y}%;width:${w}vw`; el.append(e); return [e, r() * 360, (r() - .5) * 90]; });
+  { const el = p('poses'), r = alea(3), E = etroit() ? [[88, 3, 34], [4, 13.5, 30], [97, 22, 26], [3, 90, 36], [58, 97, 30], [97, 83, 34], [44, 2, 20]] : [[6, 12, 15], [90, 9, 17], [72, 22, 9], [97, 46, 12], [2, 48, 13], [93, 88, 16], [68, 95, 12], [36, 94, 10], [6, 90, 15], [50, 6, 9], [30, 15, 7]], l = E.map(([x, y, w], i) => { const e = window.Donut3D.el(DESSUS[(i * 3) % 10]); e.style.cssText = `left:${x}%;top:${y}%;width:${w}vw`; el.append(e); return [e, r() * 360, (r() - .5) * 90]; });
     P.poses = () => { const b = el.getBoundingClientRect(), k = (innerHeight - b.top) / (innerHeight + b.height); for (const [e, a, v] of l) e.style.transform = `translate(-50%,-50%) translate3d(0,${(k - .5) * v}px,0) rotate(${a + k * v * 1.6}deg)`; }; }
 
   // 7. La marée passe
-  { const el = p('maree'), [a, , b, c] = el.children; P.maree = t => { const k = entre(el, 1.1, -.2); a.style.transform = `translate3d(${-12 + S(t * .5) * 5 + k * 10}%,${(1 - k) * 8}%,0)`; b.style.transform = `translate3d(${-16 - S(t * .6) * 5 - k * 9}%,${(1 - k) * 14}%,0)`; c.style.transform = `translate3d(${-14 + S(t * .4) * 4 + k * 8}%,${S(t * .8) * 2 - 3}%,0) scaleY(-1)`; }; }
+  { const el = p('maree'), [a, , b, c] = el.children; P.maree = t => { const k = entre(el, 1.1, -.2); a.style.transform = `translate3d(${-15 + S(t * .5) * 4 + k * 10}%,${(1 - k) * 8}%,0)`; b.style.transform = `translate3d(${-11 - S(t * .6) * 4 - k * 6}%,${(1 - k) * 14}%,0)`; c.style.transform = `translate3d(${-14 + S(t * .4) * 4 + k * 8}%,${S(t * .8) * 2 - 3}%,0) scaleY(-1)`; }; }
   // la côte : soleil, Alpes et mer, le Marseillais au milieu
   { const el = p('cote'), q = n => el.querySelector(n), so = q('.astre'), nu = q('.nua'), al = q('.alpes'), ma = q('.tient'), f = [q('.f1'), q('.f2'), q('.f3')]; P.cote = t => { const k = entre(el, 1, -.3); so.style.transform = `translate3d(-50%,${(1 - k) * 90}%,0)`; nu.style.transform = `translate3d(${S(t * .12) * 30}px,0,0)`; al.style.transform = `translate3d(-50%,${(1 - k) * 16}%,0)`; ma.style.transform = `translate3d(0,${Math.pow(1 - clamp(k / .75), 2) * 75 + S(t * 1.1) * 1.2}%,0) rotate(${S(t * .9) * 1.4}deg)`; f.forEach((e, i) => e.style.transform = `translate3d(calc(-50% + ${S(t * (.5 + i * .12) + i * 2) * 26}px),${S(t * (.9 + i * .2) + i) * 5}%,0)`); }; }
 

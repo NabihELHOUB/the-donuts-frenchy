@@ -50,6 +50,10 @@
         { h: I('cacahuete-tas', 'tas'), f: d => `translate3d(-50%,${clamp(Math.abs(d) * 190 - 6, 0, 115)}%,0)` }] },
   ];
 
+  // grand écran : une fois la page prête, chaque décor passe en 4K, sans clignoter
+  const grand = () => { if (window.IMG || innerWidth * Math.min(devicePixelRatio || 1, 3) < 2100) return; const l = [arr, dev].flatMap(z => [...z.querySelectorAll('img')]); (async () => { for (const i of l) { const s = i.src.replace(/\/m\/([a-z0-9-]+\.webp)$/, '/m/4k/$1'), n = new Image(); n.src = s; try { await n.decode(); i.src = s; } catch {} } })(); };
+  addEventListener('load', () => setTimeout(grand, 5000));
+
   let arr, dev, W = 0, H = 0; const L = [];
   function monte(a, b) {
     arr = a; dev = b;

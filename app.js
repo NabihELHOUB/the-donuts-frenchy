@@ -21,7 +21,8 @@
     ['bueno-white', 'Bueno White', 'Sa barre plantée au milieu', '#ffcf1f'],
     ['country', 'Country', 'Nappage Nutella, barre Country', '#a9cf6b'],
     ['nutella', 'Nutella', 'Avec son biscuit', '#f0956d'],
-  ].map(([k, n, t, f]) => ({ k, n, t, f, i: `img/c-${k}.webp` }));
+  ].map(([k, n, t, f]) => ({ k, n, t, f }));
+  const d3 = window.Donut3D.html;
   /* les cinq qui passent en 3D au défilement : clé, mot géant, phrase, fond */
   const STARS = [
     ['framboise', 'framboise', 'Le glaçage brille, le cœur est au curd framboise', '#63c5c1'],
@@ -55,7 +56,7 @@
     .map(([i, n]) => `<figure><img src="${pic(`img/${i}.webp`)}" alt="${n} : commande réalisée par la boutique" loading="lazy"><figcaption>${n}</figcaption></figure>`).join('');
 
   /* carte */
-  $('[data-grille]').innerHTML = CARTE.map(d => `<li><button type="button" data-k="${d.k}" style="--f:${d.f}" aria-label="Ajouter ${esc(d.n)} à ma box"><span class="rond"><img src="${pic(d.i)}" alt="" width="440" height="440" loading="lazy"></span><b>${esc(d.n)}</b><small>${d.t}</small><span class="combien"></span></button></li>`).join('');
+  $('[data-grille]').innerHTML = CARTE.map(d => `<li><button type="button" data-k="${d.k}" style="--f:${d.f}" aria-label="Ajouter ${esc(d.n)} à ma box"><span class="rond">${d3(d.k)}</span><b>${esc(d.n)}</b><small>${d.t}</small><span class="combien"></span></button></li>`).join('');
 
   /* box */
   const box = { n: 6, d: [] };
@@ -66,19 +67,19 @@
   function peindre(neuf) {
     $$('[data-formats] button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === box.n));
     const b = $('[data-boite]'); b.style.setProperty('--col', box.n === 4 ? 2 : box.n === 6 ? 3 : 4);
-    b.innerHTML = Array.from({ length: box.n }, (_, i) => box.d[i] ? `<button type="button" data-i="${i}" class="${neuf && i === box.d.length - 1 ? 'neuf' : ''}" aria-label="Retirer ${esc(par[box.d[i]].n)}"><img src="${pic(par[box.d[i]].i)}" alt=""></button>` : '<span></span>').join('');
+    b.innerHTML = Array.from({ length: box.n }, (_, i) => box.d[i] ? `<button type="button" data-i="${i}" class="${neuf && i === box.d.length - 1 ? 'neuf' : ''}" aria-label="Retirer ${esc(par[box.d[i]].n)}">${d3(box.d[i])}</button>` : '<span></span>').join('');
     const r = box.n - box.d.length; $('[data-reste]').textContent = r ? `Encore ${r} donut${r > 1 ? 's' : ''} à choisir` : 'Votre box est pleine';
     $$('[data-etal] button').forEach(x => x.disabled = !r);
     $$('[data-grille] button').forEach(x => { const c = box.d.filter(k => k === x.dataset.k).length, s = x.querySelector('.combien'); if (c) s.textContent = c; s.classList.toggle('oui', c > 0); });
     $('[data-prix]').innerHTML = `<span>Total</span> <b>${euro(T.box[box.n])}</b>`;
-    $('[data-mini]').innerHTML = (box.d.length ? box.d.slice(-3) : ['framboise', 'simpson', 'citron']).map(k => `<img src="${pic(par[k].i)}" alt="">`).join('');
+    $('[data-mini]').innerHTML = (box.d.length ? box.d.slice(-3) : ['framboise', 'simpson', 'citron']).map(k => d3(k)).join('');
     $('[data-barre]').textContent = !box.d.length ? 'Composer ma box' : r ? `Ma box, ${box.d.length} sur ${box.n}` : 'Commander ma box';
     $('[data-sms]').href = `sms:${TEL}?&body=${encodeURIComponent(message())}`; $('[data-retour]').textContent = '';
   }
   const ouvrir = () => { if (!caisse.open) caisse.showModal(); };
   const ajoute = k => { if (box.d.length >= box.n) { if (box.n < 12) box.n = box.n === 4 ? 6 : 12; else return ouvrir(); } box.d.push(k); peindre(true); if (navigator.vibrate) try { navigator.vibrate(12); } catch {} if (box.d.length === box.n) setTimeout(ouvrir, 550); };
   $('[data-formats]').innerHTML = [4, 6, 12].map(n => `<button type="button" data-n="${n}">Box de ${n}<small>${euro(T.box[n])}</small></button>`).join('');
-  $('[data-etal]').innerHTML = tous.map(d => `<button type="button" data-k="${d.k}"><img src="${pic(d.i)}" alt="" width="80" height="80" loading="lazy">${esc(d.n)}</button>`).join('');
+  $('[data-etal]').innerHTML = tous.map(d => `<button type="button" data-k="${d.k}">${d3(d.k)}${esc(d.n)}</button>`).join('');
   const clic = (s, f) => $(s).addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.disabled) f(b); });
   clic('[data-grille]', b => { b.classList.remove('saute'); void b.offsetWidth; b.classList.add('saute'); dispatchEvent(new CustomEvent('donut-pris', { detail: b })); ajoute(b.dataset.k); });
   clic('[data-etal]', b => { if (box.d.length < box.n) { box.d.push(b.dataset.k); peindre(true); } });
@@ -103,7 +104,7 @@
   const demande = () => `Bonjour, je voudrais un devis pour un muret de ${mur.n} donuts, ambiance « ${AMB[mur.a][0]} », avec le panneau « ${$('#texte').value.trim() || 'à définir'} »${$('#jour-mur').value ? `, pour le ${date($('#jour-mur').value, 1)}` : ''}. Merci`;
   function batir() {
     const [r, c] = RANGS[mur.n], l = AMB[mur.a][1]; $('[data-panneau]').textContent = $('#texte').value.trim() || 'Votre texte ici';
-    $('[data-etageres]').innerHTML = Array.from({ length: r }, (_, y) => `<div class="etage" style="--n:${c}">${Array.from({ length: c }, (_, x) => `<img src="${pic(par[l[(x * (l.length === 9 ? 4 : 1) + y * 2) % l.length]].i)}" alt="" loading="lazy">`).join('')}</div>`).join('');
+    $('[data-etageres]').innerHTML = Array.from({ length: r }, (_, y) => `<div class="etage" style="--n:${c}">${Array.from({ length: c }, (_, x) => d3(l[(x * (l.length === 9 ? 4 : 1) + y * 2) % l.length])).join('')}</div>`).join('');
     $$('[data-tailles] button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === mur.n)); $$('[data-ambiances] button').forEach(b => b.setAttribute('aria-pressed', b.dataset.a === mur.a));
     $('[data-prix-mur]').textContent = `Location du support : ${euro(T.support)}. Donuts sur devis.`;
   }
@@ -122,7 +123,7 @@
     ['J’ai pris des donuts au Bueno, aux M&M’s, au Chocobon et à l’El Mordjene, et c’était vraiment excellent !', 'Club Mignardises, mai 2026', 'mms'],
     ['Je ne remets pas des photos, on les as mangés trop vite!', 'Laetitia, novembre 2025', 'bueno', 1],
     ['Jamais déçue, elle s’est s’adapter à toutes mes demandes. Et sa joie de vivre à la marseillaise me fait revenir à chaque fois', 'Mélissa, juin 2026'],
-  ].map(([t, q, d, f]) => `<figure class="${f ? 'fort ' : ''}${d ? 'avec' : ''}"><blockquote>${esc(t)}</blockquote><figcaption>${q}</figcaption>${d ? `<img src="${pic(par[d].i)}" alt="" loading="lazy">` : ''}</figure>`).join('');
+  ].map(([t, q, d, f]) => `<figure class="${f ? 'fort ' : ''}${d ? 'avec' : ''}"><blockquote>${esc(t)}</blockquote><figcaption>${q}</figcaption>${d ? d3(d) : ''}</figure>`).join('');
 
   /* ses dernières publications */
   $('[data-posts]').innerHTML = [
@@ -136,13 +137,14 @@
   /* le voyage en 3D */
   const voyage = $('[data-voyage]'), scn = $('[data-scene]'), N = STARS.length;
   $('[data-mots]').innerHTML = STARS.map(([, m]) => `<span style="--l:${m.length}">${m}</span>`).join('');
-  $('[data-etapes]').innerHTML = STARS.map(([k, , p]) => `<div class="etape" data-etape><img class="plat" src="${pic(`img/c-${k}.webp`)}" alt=""><div class="fiche"><div><p>${par[k].n} <span class="tarif">${euro(T.piece)}</span></p><p>${p}.</p></div><button type="button" data-k="${k}" aria-label="Ajouter ${par[k].n} à ma box">+</button></div></div>`).join('');
+  $('[data-etapes]').innerHTML = STARS.map(([k, , p]) => `<div class="etape" data-etape><div class="plat">${d3(k)}</div><div class="fiche"><div><p>${par[k].n} <span class="tarif">${euro(T.piece)}</span></p><p>${p}.</p></div><button type="button" data-k="${k}" aria-label="Ajouter ${par[k].n} à ma box">+</button></div></div>`).join('');
   $('[data-etapes]').onclick = e => { const b = e.target.closest('button'); if (b) ajoute(b.dataset.k); };
   $('[data-rail]').innerHTML = '<i></i>'.repeat(N + 1);
   const etapes = $$('[data-etape]'), mots = $$('[data-mots] span'), points = $$('[data-rail] i');
   Mondes.monte($('[data-mondes]'), $('[data-devant]'));
   /* les vrais donuts posés sur les étagères du stand, à l'ouverture et tout en bas */
-  $$('[data-rayons]').forEach(z => z.innerHTML = [[42.6, 11.5, ['citron', 'maxi', 'simpson', 'mordjene']], [55.9, 13, ['nutella', 'framboise', 'country', 'marseillais']], [70.6, 16, ['simpson', 'snickers', 'citron', 'framboise']]].map(([y, w, l], j) => l.map((k, i) => `<img src="${pic(par[k].i)}" alt="" style="left:${15 + (i + .5) * 17.5}%;top:${y}%;width:${w}%;--i:${j * 4 + i}">`).join('')).join(''));
+  $$('[data-rayons]').forEach(z => z.innerHTML = [[42.6, 11.5, ['citron', 'maxi', 'simpson', 'mordjene']], [55.9, 13, ['nutella', 'framboise', 'country', 'marseillais']], [70.6, 16, ['simpson', 'snickers', 'citron', 'framboise']]].map(([y, w, l], j) => l.map((k, i) => d3(k, `style="left:${15 + (i + .5) * 17.5}%;top:${y}%;width:${w}%;--i:${j * 4 + i}"`)).join('')).join(''));
+  { const l = AMB.melange[1]; $('[data-muret]').innerHTML = Array.from({ length: 5 }, (_, y) => `<div class="etage" style="--n:8">${Array.from({ length: 8 }, (_, x) => d3(l[(x * 4 + y * 2) % 9])).join('')}</div>`).join(''); }
   let lent = .016, allege = 0, D = null, st = null, dim = null, pos = 0, rx = 0, ry = 0, vx = 0, tx = 0, ty = 0, tire = null, tour = 0, entree = 0, t0 = 0;
   const cible = () => clamp((scrollY - voyage.offsetTop) / (voyage.offsetHeight - innerHeight)) * N;
   function decor(p, t) {
@@ -179,14 +181,15 @@
     H.forEach(([x, y, s, g], j) => { const o = D.h[j], f = pos, w = Math.sin(t * .9 + j * 2) * .05; if (!o) return;
       place(o, vw * x + f * vw * (.5 + j * .35) * (j === 1 && !large ? -1 : 1), vh * (y + w * .25) + f * vh * (.9 + j * .3) + (1 - e) * vh * (1 + j * .3), R * s, rx * .8 + w * 1.5, .1 * (j % 2 ? -1 : 1) + ry * .8 + w, g * .45 - (j ? 0 : tour) - f * 2.6 + (1 - e) * 2.2); if (intro && !entree) o.visible = o.om.visible = false; });
     D.n.forEach((o, j) => { if (!o) return; const d = pos - (j + 1), s = Math.sign(d) * Math.pow(Math.abs(d), 1.25);
-      place(o, large ? vw * .235 - s * vw * .95 : -s * vw * 1.25, vh * (large ? 0 : .015) + Math.abs(s) * vh * .12 * (d > 0 ? 1 : -1), R * 1.06, rx + Math.sin(t * .8) * .07, .16 * Math.sin(t * .55) + ry + clamp(s * .5 + .3, 0, .6) - .3, s * 3.1 - (Math.abs(d) < .5 ? tour : 0)); });
+      place(o, large ? vw * .235 - s * vw * .95 : -s * vw * 1.25, vh * (large ? 0 : .015) + Math.abs(s) * vh * .12 * (d > 0 ? 1 : -1), R * 1.06, rx + Math.sin(t * .8) * .07, .16 * Math.sin(t * .55) + ry + clamp(s * .5 + .3, 0, .6) - .3 + (Math.abs(d) < .5 ? tour : 0), s * 3.1); });
     st.r.render(st.s, st.cam);
   }
   (async () => {
     requestAnimationFrame(image);
     try { st = await window.Donut3D.scene($('[data-canvas]')); } catch { document.documentElement.classList.add('no3d'); return; }
     const o = () => { dim = st.taille(allege); }; o(); addEventListener('resize', o); D = { h: [], n: [] };
-    const met = (l, i, k) => window.Donut3D.donut(k).then(g => { st.s.add(g, g.om); g.position.z = 40; g.updateMatrixWorld(); st.r.render(st.s, st.cam); /* envoyé à la carte graphique avant d'être vu */ g.visible = g.om.visible = false; l[i] = g; });
+    const besoin = l => { const { vw, vh, h } = dim, R = vw > vh ? vh * .33 : Math.min(vw * .43, vh * .195); return R * 2.12 / vh * h * Math.min(devicePixelRatio || 1, 3) * (l === D.h && !(vw > vh) ? .9 : 1); };
+    const met = (l, i, k) => window.Donut3D.donut(k, besoin(l)).then(g => { st.s.add(g, g.om); g.position.z = 40; g.updateMatrixWorld(); st.r.render(st.s, st.cam); /* envoyé à la carte graphique avant d'être vu */ g.visible = g.om.visible = false; l[i] = g; });
     await Promise.all(['bueno', 'dubai', 'framboise'].map((k, i) => met(D.h, i, k))); entree = 0; st.r.compile(st.s, st.cam);
     for (const [i, n] of STARS.entries()) await met(D.n, i, n[0]);
     // le doigt fait tourner, la souris penche
